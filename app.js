@@ -52,7 +52,7 @@
       const r = xv.getBoundingClientRect();
       // 0 when the block enters at the bottom, 1 once its top reaches ~15% of the screen
       p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
-      xv.classList.toggle('is-open', p > 0.9);
+      xv.classList.toggle('is-open', p > 0.9 && !!v.duration);
       if (!raf) raf = requestAnimationFrame(seek);
     };
     if (still) { p = 1; xv.classList.add('is-open'); v.addEventListener('loadedmetadata', seek); }

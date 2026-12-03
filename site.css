@@ -130,6 +130,12 @@
 .xv__spot::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--color-white); border: 3px solid var(--color-accent); box-shadow: 0 0 0 6px var(--color-glass); transition: background-color var(--dur-short) var(--ease-out); }
 .xv__spot span { position: absolute; bottom: calc(100% - 4px); left: 50%; translate: calc(var(--x) * -1) 0; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; background: var(--color-scrim); color: var(--color-white); font: 600 var(--text-xs) / 1.2 var(--font-body); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-short) var(--ease-out); }
 .xv.is-open .xv__spot { opacity: 1; visibility: visible; }
+.xv__spot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--color-accent-2); opacity: 0; pointer-events: none; }
+.xv.is-open .xv__spot::after { animation: xv-pulse 1.8s var(--ease-out) infinite; }
+.xv.is-open .xv__spot:nth-child(2n)::after { animation-delay: 0.6s; }
+.xv.is-open .xv__spot:nth-child(3n)::after { animation-delay: 1.2s; }
+@keyframes xv-pulse { from { opacity: 0.9; scale: 1; } to { opacity: 0; scale: 2.6; } }
+@media (prefers-reduced-motion: reduce) { .xv.is-open .xv__spot::after { animation: none; } }
 .xv__spot:hover::before, .xv__spot[aria-pressed="true"]::before { background: var(--color-accent-2); }
 .xv__spot:hover span, .xv__spot:focus-visible span, .xv__spot[aria-pressed="true"] span { opacity: 1; }
 .xv__spot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 50%; }
