@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Каталог оборудования | SAAB</title>
+<meta name="description" content="Каталог SAAB: насосы, компрессоры, осушители, фильтры, ресиверы, генераторы, стабилизаторы, штабелеры, рохли, тракторы, газонокосилки, мотопомпы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="nav" data-nav>
+  <div class="container nav__in">
+    <a class="wordmark brand-name" href="index.html" aria-label="SAAB, на главную">SAAB<small>Оборудование для бизнеса</small></a>
+    <nav aria-label="Основное меню"><ul class="nav__links" id="menu"><li><a href="catalog.html" aria-current="page">Каталог</a></li><li><a href="index.html#solutions">Отрасли</a></li><li><a href="services.html">Услуги</a></li><li><a href="index.html#about">О компании</a></li><li><a href="index.html#contacts">Контакты</a></li></ul></nav>
+    <div class="nav__end">
+      <div class="lang"><a href="#" aria-current="true" lang="ru">Рус</a><a href="#" lang="uz">Oʻz</a></div>
+      <a class="btn btn--primary btn--sm" href="#rfq">Запрос КП</a>
+      <button class="btn btn--sm nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Меню</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head"><div class="container">
+  <ol class="crumbs"><li><a href="index.html">Главная</a></li><li aria-current="page">Каталог</li></ol>
+  <h1>Каталог оборудования SAAB</h1>
+  <p class="lead">16 категорий. В прототипе 8 насосов с полными ТТХ, остальные категории наполним из данных клиента.</p>
+</div></div>
+<div class="container catalog">
+  <form class="filters" data-filters aria-label="Фильтры каталога">
+    <div class="field"><label for="c-s">Поиск по модели</label><input id="c-s" name="s" type="search" placeholder="BLT, 4SGm, WQ"></div>
+    <fieldset><legend>Насосы</legend><label class="check"><input type="checkbox" name="cat" value="centrifugal" disabled> Центробежный насос <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="borehole"> Скважинный насос <span class="measure">2</span></label><label class="check"><input type="checkbox" name="cat" value="submersible"> Погружной насос <span class="measure">3</span></label><label class="check"><input type="checkbox" name="cat" value="vertical"> Вертикальный насос <span class="measure">3</span></label></fieldset><fieldset><legend>Компрессоры и подготовка воздуха</legend><label class="check"><input type="checkbox" name="cat" value="screw" disabled> Винтовой компрессор <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="piston" disabled> Поршневой компрессор <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="dryer" disabled> Осушитель <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="filter" disabled> Магистральный фильтр <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="receiver" disabled> Ресивер <span class="measure">0</span></label></fieldset><fieldset><legend>Электропитание</legend><label class="check"><input type="checkbox" name="cat" value="generator" disabled> Генератор <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="stabilizer" disabled> Стабилизатор <span class="measure">0</span></label></fieldset><fieldset><legend>Складская техника</legend><label class="check"><input type="checkbox" name="cat" value="stacker" disabled> Штабелер <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="pallet" disabled> Рохля <span class="measure">0</span></label></fieldset><fieldset><legend>Сельхоз и садовая техника</legend><label class="check"><input type="checkbox" name="cat" value="tractor" disabled> Дизельный трактор <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="mower" disabled> Газонокосилка <span class="measure">0</span></label><label class="check"><input type="checkbox" name="cat" value="motopump" disabled> Мотопомпа <span class="measure">0</span></label></fieldset>
+    <div class="field"><label for="c-h">Напор от, м</label><input id="c-h" name="h" type="number" min="0" inputmode="decimal"></div>
+    <div class="field"><label for="c-q">Расход от, м³/ч</label><input id="c-q" name="q" type="number" min="0" step="0.5" inputmode="decimal"></div>
+    <div class="field"><label for="c-p">Мощность до, кВт</label><input id="c-p" name="p" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    <button class="btn btn--sm" type="reset">Сбросить фильтры</button>
+  </form>
+  <div>
+    <div class="toolbar">
+      <p aria-live="polite" data-found>Найдено <span class="measure">8</span> моделей</p>
+      <div class="seg" role="group" aria-label="Вид каталога" data-needs-js><button type="button" aria-pressed="true" data-view="cards">Плитка</button><button type="button" aria-pressed="false" data-view="table">Таблица</button></div>
+    </div>
+    <h2 class="visually-hidden">Модели</h2>
+    <ul class="cards" data-cards><li class="card" data-cat="vertical" data-q="16" data-h="110" data-p="11">
+  <figure class="plate"><img src="assets/img/blt16.webp" alt="Вертикальный многоступенчатый насос SHIMGE BLT 16-8" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Вертикальный многоступенчатый насос SHIMGE BLT 16-8</a></h3>
+    <small>Вертикальный насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>16</dd></div><div><dt>H, м</dt><dd>110</dd></div><div><dt>P, кВт</dt><dd>11</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="blt16" data-needs-js aria-label="Добавить BLT 16-8 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="vertical" data-q="32" data-h="75" data-p="15">
+  <figure class="plate"><img src="assets/img/blt32.webp" alt="Вертикальный многоступенчатый насос SHIMGE BLT 32-5" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Вертикальный многоступенчатый насос SHIMGE BLT 32-5</a></h3>
+    <small>Вертикальный насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>32</dd></div><div><dt>H, м</dt><dd>75</dd></div><div><dt>P, кВт</dt><dd>15</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="blt32" data-needs-js aria-label="Добавить BLT 32-5 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="vertical" data-q="4" data-h="114" data-p="3">
+  <figure class="plate"><img src="assets/img/blt4.webp" alt="Вертикальный насос высокого давления SHIMGE BLT 4-12" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Вертикальный насос высокого давления SHIMGE BLT 4-12</a></h3>
+    <small>Вертикальный насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>4</dd></div><div><dt>H, м</dt><dd>114</dd></div><div><dt>P, кВт</dt><dd>3</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="blt4" data-needs-js aria-label="Добавить BLT 4-12 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="borehole" data-q="6" data-h="135" data-p="1.5">
+  <figure class="plate"><img src="assets/img/4sgm.jpg" alt="Скважинный насос SHIMGE 4SGm 4/18" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Скважинный насос SHIMGE 4SGm 4/18</a></h3>
+    <small>Скважинный насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>6</dd></div><div><dt>H, м</dt><dd>135</dd></div><div><dt>P, кВт</dt><dd>1,5</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="4sgm" data-needs-js aria-label="Добавить 4SGm 4/18 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="borehole" data-q="25" data-h="70" data-p="7.5">
+  <figure class="plate"><img src="assets/img/200qj.webp" alt="Скважинный насос SHIMGE 200QJ 25-70" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Скважинный насос SHIMGE 200QJ 25-70</a></h3>
+    <small>Скважинный насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>25</dd></div><div><dt>H, м</dt><dd>70</dd></div><div><dt>P, кВт</dt><dd>7,5</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="200qj" data-needs-js aria-label="Добавить 200QJ 25-70 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="submersible" data-q="5" data-h="33" data-p="0.75">
+  <figure class="plate"><img src="assets/img/qdx.jpg" alt="Погружной насос SHIMGE QDX 1.5-32-0.75" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Погружной насос SHIMGE QDX 1.5-32-0.75</a></h3>
+    <small>Погружной насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>5</dd></div><div><dt>H, м</dt><dd>33</dd></div><div><dt>P, кВт</dt><dd>0,75</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="qdx" data-needs-js aria-label="Добавить QDX 1.5-32-0.75 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="submersible" data-q="35" data-h="15" data-p="4">
+  <figure class="plate"><img src="assets/img/wq.jpg" alt="Погружной дренажно-фекальный насос SHIMGE 50WQ15-15-4" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Погружной дренажно-фекальный насос SHIMGE 50WQ15-15-4</a></h3>
+    <small>Погружной насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>35</dd></div><div><dt>H, м</dt><dd>15</dd></div><div><dt>P, кВт</dt><dd>4</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="wq50" data-needs-js aria-label="Добавить 50WQ15-15-4 в спецификацию">В спецификацию</button></div>
+</li><li class="card" data-cat="submersible" data-q="16" data-h="14" data-p="0.75">
+  <figure class="plate"><img src="assets/img/wq.jpg" alt="Погружной фекальный насос SHIMGE WQD 10-10 с ножом" loading="lazy"></figure>
+  <div class="card__body">
+    <h3><a class="brand-name" href="product.html">Погружной фекальный насос SHIMGE WQD 10-10 с ножом</a></h3>
+    <small>Погружной насос</small>
+    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>16</dd></div><div><dt>H, м</dt><dd>14</dd></div><div><dt>P, кВт</dt><dd>0,75</dd></div></dl>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="wqd" data-needs-js aria-label="Добавить WQD 10-10 CUT в спецификацию">В спецификацию</button></div>
+</li></ul>
+    <div class="table-wrap" data-table hidden><table class="models" data-models><thead><tr><th scope="col">Модель</th><th scope="col" class="r">Q, м³/ч</th><th scope="col" class="r">H, м</th><th scope="col" class="r">P, кВт</th><th scope="col" data-needs-js><span class="visually-hidden">Действие</span></th></tr></thead><tbody><tr data-q="16" data-h="110" data-p="11" data-cat="vertical">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/blt16.webp" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">BLT 16-8</a><small>Вертикальный насос</small></div></div></td>
+  <td class="measure">16</td><td class="measure">110</td><td class="measure">11</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="blt16" aria-label="Добавить BLT 16-8 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="32" data-h="75" data-p="15" data-cat="vertical">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/blt32.webp" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">BLT 32-5</a><small>Вертикальный насос</small></div></div></td>
+  <td class="measure">32</td><td class="measure">75</td><td class="measure">15</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="blt32" aria-label="Добавить BLT 32-5 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="4" data-h="114" data-p="3" data-cat="vertical">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/blt4.webp" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">BLT 4-12</a><small>Вертикальный насос</small></div></div></td>
+  <td class="measure">4</td><td class="measure">114</td><td class="measure">3</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="blt4" aria-label="Добавить BLT 4-12 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="6" data-h="135" data-p="1.5" data-cat="borehole">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/4sgm.jpg" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">4SGm 4/18</a><small>Скважинный насос</small></div></div></td>
+  <td class="measure">6</td><td class="measure">135</td><td class="measure">1,5</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="4sgm" aria-label="Добавить 4SGm 4/18 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="25" data-h="70" data-p="7.5" data-cat="borehole">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/200qj.webp" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">200QJ 25-70</a><small>Скважинный насос</small></div></div></td>
+  <td class="measure">25</td><td class="measure">70</td><td class="measure">7,5</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="200qj" aria-label="Добавить 200QJ 25-70 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="5" data-h="33" data-p="0.75" data-cat="submersible">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/qdx.jpg" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">QDX 1.5-32-0.75</a><small>Погружной насос</small></div></div></td>
+  <td class="measure">5</td><td class="measure">33</td><td class="measure">0,75</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="qdx" aria-label="Добавить QDX 1.5-32-0.75 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="35" data-h="15" data-p="4" data-cat="submersible">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/wq.jpg" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">50WQ15-15-4</a><small>Погружной насос</small></div></div></td>
+  <td class="measure">35</td><td class="measure">15</td><td class="measure">4</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="wq50" aria-label="Добавить 50WQ15-15-4 в спецификацию">В спецификацию</button></td>
+</tr>
+<tr data-q="16" data-h="14" data-p="0.75" data-cat="submersible">
+  <td><div class="model"><figure class="plate thumb"><img src="assets/img/wq.jpg" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">WQD 10-10 CUT</a><small>Погружной насос</small></div></div></td>
+  <td class="measure">16</td><td class="measure">14</td><td class="measure">0,75</td>
+  <td data-needs-js><button class="btn btn--sm" type="button" data-add="wqd" aria-label="Добавить WQD 10-10 CUT в спецификацию">В спецификацию</button></td>
+</tr></tbody></table></div>
+    <p class="empty" data-empty hidden>Нет моделей с такими параметрами. Ослабьте фильтр или <a class="link" href="#rfq">отправьте задачу инженеру</a>.</p>
+  </div>
+</div>
+
+<section class="band" id="rfq" aria-labelledby="rfq-h">
+  <div class="container close">
+    <div id="contacts">
+      <h2 id="rfq-h">Не нашли модель? Подберём</h2>
+      <ul class="facts">
+        <li><small>Телефон</small><span>[уточнить]</span></li>
+        <li><small>Часы работы</small><span>[уточнить]</span></li>
+        <li><small>Склад и офис</small><span>Ташкент, [уточнить]</span></li>
+        <li><small>Telegram</small><span>[уточнить]</span></li>
+      </ul>
+    </div>
+    <form class="form" data-endpoint="" novalidate>
+      <p class="form__spec" data-spec-summary hidden></p>
+      <div class="field"><label for="f-name">Компания или имя</label><input id="f-name" name="name" autocomplete="organization" required></div>
+      <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required></div>
+      <div class="field wide"><label for="f-msg">Что нужно</label><textarea id="f-msg" name="message" placeholder="Оборудование, количество или задача: объект, параметры, сроки"></textarea></div>
+      <div class="field wide"><label for="f-file">Опросный лист или ТЗ</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
+      <label class="check wide"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
+      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить запрос</button><p class="form__help" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <a class="wordmark brand-name" href="index.html">SAAB<small>Оборудование для бизнеса</small></a>
+      <div>
+        <p>SAAB: импорт и продажа насосного, компрессорного и промышленного оборудования, складской, строительной и садовой техники в Узбекистане.</p>
+        <ul class="footer__links"><li><a href="catalog.html">Каталог</a></li><li><a href="index.html#solutions">Отрасли</a></li><li><a href="services.html">Услуги</a></li><li><a href="index.html#about">О компании</a></li><li><a href="index.html#contacts">Контакты</a></li><li><a href="#">Политика конфиденциальности</a></li></ul>
+      </div>
+    </div>
+    <p class="footer__legal">Прототип для согласования структуры и дизайна. Модели насосов взяты для примера; бренды по категориям, контакты и логотип уточняются.</p>
+  </div>
+</footer>
+<div class="specbar" data-specbar aria-live="polite">
+  <div class="container specbar__in">
+    <p>В спецификации <span class="measure" data-spec-count>0</span> <span data-spec-word>позиций</span></p>
+    <button class="btn btn--sm" type="button" data-spec-clear>Очистить</button>
+    <a class="btn btn--primary btn--sm" href="#rfq">Запросить КП</a>
+  </div>
+</div>
+<script>window.SAAB_MODELS = {"blt16": "BLT 16-8", "blt32": "BLT 32-5", "blt4": "BLT 4-12", "4sgm": "4SGm 4/18", "200qj": "200QJ 25-70", "qdx": "QDX 1.5-32-0.75", "wq50": "50WQ15-15-4", "wqd": "WQD 10-10 CUT"};</script>
+<script src="app.js"></script>
+</body>
+</html>
