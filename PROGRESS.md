@@ -5,3 +5,9 @@
 - Hero: фон `hero-factory.webp` (hero_factory_compressor) со скримом, подпись «концепт-изображение».
 - Видео-полоса: `band-gears.webp` (compressor_internal_mechanism). Отрасли: Промышленность `ind-refinery.webp`, Сельское хозяйство `cat-tractor.webp`. Фолбэк 3D: `c3d-exploded.webp`.
 - Не взяли: teal_compressor_unit и большинство 04_industrial_photos — у них нарисованная «шахматка» вместо прозрачности или это нарезки из макета; warehouse_equipment = копия refinery_industry; 05_ui_graphics — скриншот UI.
+
+## 03.12.2026 — видео разборки вместо 3D (Google Flow)
+- Google Flow, проект «дек. 03 - 16:36» (аккаунт пользователя): из картинки разобранного компрессора Nano Banana 2.1 сделал 2 кадра (собран / разобран, фон #102D3A), Omni 1.2 Flash — видео 8 с 720p по первому и последнему кадру (24 бонуса).
+- Исходник: `../flow/saab-compressor-explode-720p.mp4`. На сайт: первые 5 с, 960px, все кадры ключевые (`-g 1`) → `assets/video/compressor-explode.mp4` (2 МБ), постер `c3d-assembled.webp`, последний кадр `c3d-exploded.webp`.
+- Блок «Инновационные решения»: прокрутка перематывает видео (собран → разобран); ролик грузится целиком как blob, чтобы перемотка работала без поддержки Range на хостинге. После разборки появляются 6 точек-узлов (`PARTS3D` в build.py, координаты в % кадра), наведение/фокус/тап обновляют карточку.
+- Three.js-модель (`compressor3d.js`, vendor three) удалена. Подпись «концепт-анимация» под роликом.

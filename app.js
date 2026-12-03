@@ -1,4 +1,4 @@
-// Прототип сайта SAAB: шапка, появление блоков, 3D-компрессор, подбор, заявка, фильтры, увеличение фото, формы.
+// Прототип сайта SAAB: шапка, появление блоков, разборка компрессора, подбор, заявка, фильтры, увеличение фото, формы.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -39,25 +39,28 @@
     }, { passive: true });
   }
 
-  // 3D compressor: module loads when the block nears the screen; without WebGL the photo and part buttons stay
-  const c3d = $('[data-c3d]');
-  const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-  if (c3d) {
+  // exploded view: scroll scrubs the video from assembled to disassembled, then part hotspots appear
+  const xv = $('[data-xv]');
+  if (xv) {
+    const v = $('video', xv), spots = $$('[data-part]', xv);
     const title = $('[data-c3d-title]'), desc = $('[data-c3d-desc]');
-    const show = (k) => { const b = $(`[data-part="${k}"]`, c3d); if (b) { title.textContent = b.dataset.title; desc.textContent = b.dataset.desc; } };
-    c3d.addEventListener('c3d:part', (ev) => show(ev.detail));
-    $$('[data-part]', c3d).forEach((b) => b.addEventListener('click', () => show(b.dataset.part)));
-    if (gl && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([en], o) => {
-        if (!en.isIntersecting) return; o.disconnect();
-        import('./' + c3d.dataset.c3d).then((m) => {
-          const api = m.init(c3d, { reduce: still });
-          // parts fly apart while the block scrolls up to the middle of the screen
-          const onScroll = () => { const r = c3d.getBoundingClientRect(); api.progress((innerHeight - r.top) / (innerHeight * 0.75) - 0.25); };
-          addEventListener('scroll', onScroll, { passive: true }); onScroll();
-        }).catch((err) => console.warn('3D не загрузился', err));
-      }, { rootMargin: '300px' }).observe(c3d);
-    }
+    const show = (b) => { spots.forEach((s) => s.setAttribute('aria-pressed', String(s === b))); title.textContent = b.dataset.title; desc.textContent = b.dataset.desc; };
+    spots.forEach((b) => ['mouseenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => show(b))));
+    let p = 0, raf = 0;
+    const seek = () => { raf = 0; if (!v.duration) return; if (v.seeking) { raf = requestAnimationFrame(seek); return; } v.currentTime = p * (v.duration - 0.05); };
+    const onScroll = () => {
+      const r = xv.getBoundingClientRect();
+      // 0 when the block enters at the bottom, 1 once its top reaches ~15% of the screen
+      p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
+      xv.classList.toggle('is-open', p > 0.9);
+      if (!raf) raf = requestAnimationFrame(seek);
+    };
+    if (still) { p = 1; xv.classList.add('is-open'); v.addEventListener('loadedmetadata', seek); }
+    else { addEventListener('scroll', onScroll, { passive: true }); v.addEventListener('loadedmetadata', onScroll); }
+    // whole file as a blob: seeking then works on any host, Range support or not
+    const load = () => fetch(v.dataset.src).then((r) => r.blob()).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => {});
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en], o) => { if (en.isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(xv);
+    else load();
   }
 
   // solution picker: open the catalog filtered by the chosen category

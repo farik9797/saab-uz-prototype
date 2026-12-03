@@ -204,13 +204,14 @@ def mini_card(p):
 </li>"""
 
 
+# (key, title, desc, x%, y%) — точки на последнем кадре видео разборки
 PARTS3D = [
-    ("cooling", "Система охлаждения", "Радиатор и вентилятор отводят тепло от масла и сжатого воздуха, чтобы компрессор работал без перегрева в длинную смену.", -110, -150),
-    ("filters", "Воздушные фильтры", "Очищают всасываемый воздух от пыли, так винтовая пара и масло служат дольше.", -80, -120),
-    ("airend", "Компрессорный блок", "Сердце компрессора: два винтовых ротора вращаются навстречу друг другу и сжимают воздух.", 120, 120),
-    ("motor", "Электродвигатель", "Вращает винтовой блок. Ребристый корпус охлаждается потоком воздуха.", 20, 130),
-    ("separator", "Маслоотделитель", "Отделяет масло от сжатого воздуха и возвращает его в контур смазки.", 40, -200),
-    ("body", "Шумозащитный корпус", "Корпус с панелью управления снижает шум и защищает узлы от пыли.", 170, -150),
+    ("airend", "Компрессорный блок", "Сердце компрессора: два винтовых ротора вращаются навстречу друг другу и сжимают воздух.", 28, 46),
+    ("motor", "Электродвигатель", "Вращает винтовой блок. Ребристый корпус охлаждается потоком воздуха.", 55, 47),
+    ("filters", "Воздушные фильтры", "Очищают всасываемый воздух от пыли, так винтовая пара и масло служат дольше.", 79, 17),
+    ("body", "Корпус с панелью управления", "Корпус снижает шум и защищает узлы от пыли, на панели — режимы и аварийная остановка.", 79, 40),
+    ("cooling", "Система охлаждения", "Радиатор и вентилятор отводят тепло от масла и сжатого воздуха, чтобы компрессор работал без перегрева в длинную смену.", 93, 55),
+    ("separator", "Маслоотделитель", "Отделяет масло от сжатого воздуха и возвращает его в контур смазки.", 54, 80),
 ]
 
 
@@ -225,7 +226,7 @@ def index():
     spheres = "".join(f"<option>{t}</option>" for t in ("Промышленность", "Строительство", "Сельское хозяйство", "Пищевое производство", "Мебельное производство", "Склад и логистика", "Водоснабжение"))
     steps = ["Заявка и консультация", "Подбор решения и расчёт стоимости", "Доставка и установка", "Техническая поддержка"]
     steps_html = "".join(f'<li><h3><span class="step__n measure">{i + 1}</span>{t}</h3></li>' for i, t in enumerate(steps))
-    labels = "".join(f'<button class="c3d__label" type="button" data-part="{k}" data-dx="{dx}" data-dy="{dy}" data-title="{e(t)}" data-desc="{e(d)}" aria-pressed="false">{t}</button>' for k, t, d, dx, dy in PARTS3D)
+    labels = "".join(f'<button class="xv__spot" type="button" data-part="{k}" data-title="{e(t)}" data-desc="{e(d)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><span>{t}</span></button>' for k, t, d, x, y in PARTS3D)
     first = PARTS3D[0]
     return head("SAAB | компрессоры, насосы и промышленное оборудование в Ташкенте", "SAAB: винтовые и поршневые компрессоры, осушители, фильтры, ресиверы, насосы, генераторы, стабилизаторы, складская и садовая техника. Подбор, поставка, сервис.", "index.html") + f"""
 <section class="dark hero3" aria-labelledby="hero-h">
@@ -256,15 +257,16 @@ def index():
         <h3 data-c3d-title>{first[1]}</h3>
         <p data-c3d-desc>{first[2]}</p>
       </div>
-      <p class="innov__hint">{icon("mouse-pointer-click")}Наведите на узел, чтобы узнать, как он работает. Потяните модель, чтобы повернуть.</p>
+      <p class="innov__hint">{icon("mouse-pointer-click")}Прокрутите вниз, чтобы разобрать компрессор, и наведите на узел.</p>
       <a class="btn btn--primary btn--sm" href="category.html">Узнать больше {icon("arrow-right")}</a>
     </div>
-    <div class="c3d" data-c3d="assets/js/compressor3d.js">
-      <div class="c3d__canvas" data-c3d-canvas></div>
-      <svg class="c3d__lines" data-c3d-lines aria-hidden="true"></svg>
-      <img class="c3d__fallback" src="assets/img/c3d-exploded.webp" alt="Винтовой компрессор SAAB в разборе" loading="lazy">
-      <div class="c3d__labels" role="group" aria-label="Узлы компрессора">{labels}</div>
+    <figure class="xv-wrap">
+        <div class="xv" data-xv role="group" aria-label="Винтовой компрессор SAAB: при прокрутке корпус раскрывается и узлы расходятся">
+      <video class="xv__video" muted playsinline preload="none" poster="assets/img/c3d-assembled.webp" data-src="assets/video/compressor-explode.mp4" aria-hidden="true"></video>
+      <div class="xv__spots" role="group" aria-label="Узлы компрессора">{labels}</div>
     </div>
+      <figcaption class="xv__note">Концепт-анимация по макету; заменим на ролик реального компрессора SAAB.</figcaption>
+    </figure>
   </div>
 </section>
 

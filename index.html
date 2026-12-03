@@ -144,8 +144,8 @@
       <h2 id="innov-h">Инновационные решения в каждой детали</h2>
       <p class="lead">Высокая эффективность, надёжность и долговечность оборудования SAAB.</p>
       <div class="innov__card" aria-live="polite" data-c3d-info>
-        <h3 data-c3d-title>Система охлаждения</h3>
-        <p data-c3d-desc>Радиатор и вентилятор отводят тепло от масла и сжатого воздуха, чтобы компрессор работал без перегрева в длинную смену.</p>
+        <h3 data-c3d-title>Компрессорный блок</h3>
+        <p data-c3d-desc>Сердце компрессора: два винтовых ротора вращаются навстречу друг другу и сжимают воздух.</p>
       </div>
       <p class="innov__hint"><svg class="ico" aria-hidden="true" focusable="false"
  
@@ -165,7 +165,7 @@
   <path d="M7.2 2.2 8 5.1" />
   <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
 </svg>
-Наведите на узел, чтобы узнать, как он работает. Потяните модель, чтобы повернуть.</p>
+Прокрутите вниз, чтобы разобрать компрессор, и наведите на узел.</p>
       <a class="btn btn--primary btn--sm" href="category.html">Узнать больше <svg class="ico" aria-hidden="true" focusable="false"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -183,12 +183,13 @@
 </svg>
 </a>
     </div>
-    <div class="c3d" data-c3d="assets/js/compressor3d.js">
-      <div class="c3d__canvas" data-c3d-canvas></div>
-      <svg class="c3d__lines" data-c3d-lines aria-hidden="true"></svg>
-      <img class="c3d__fallback" src="assets/img/c3d-exploded.webp" alt="Винтовой компрессор SAAB в разборе" loading="lazy">
-      <div class="c3d__labels" role="group" aria-label="Узлы компрессора"><button class="c3d__label" type="button" data-part="cooling" data-dx="-110" data-dy="-150" data-title="Система охлаждения" data-desc="Радиатор и вентилятор отводят тепло от масла и сжатого воздуха, чтобы компрессор работал без перегрева в длинную смену." aria-pressed="false">Система охлаждения</button><button class="c3d__label" type="button" data-part="filters" data-dx="-80" data-dy="-120" data-title="Воздушные фильтры" data-desc="Очищают всасываемый воздух от пыли, так винтовая пара и масло служат дольше." aria-pressed="false">Воздушные фильтры</button><button class="c3d__label" type="button" data-part="airend" data-dx="120" data-dy="120" data-title="Компрессорный блок" data-desc="Сердце компрессора: два винтовых ротора вращаются навстречу друг другу и сжимают воздух." aria-pressed="false">Компрессорный блок</button><button class="c3d__label" type="button" data-part="motor" data-dx="20" data-dy="130" data-title="Электродвигатель" data-desc="Вращает винтовой блок. Ребристый корпус охлаждается потоком воздуха." aria-pressed="false">Электродвигатель</button><button class="c3d__label" type="button" data-part="separator" data-dx="40" data-dy="-200" data-title="Маслоотделитель" data-desc="Отделяет масло от сжатого воздуха и возвращает его в контур смазки." aria-pressed="false">Маслоотделитель</button><button class="c3d__label" type="button" data-part="body" data-dx="170" data-dy="-150" data-title="Шумозащитный корпус" data-desc="Корпус с панелью управления снижает шум и защищает узлы от пыли." aria-pressed="false">Шумозащитный корпус</button></div>
+    <figure class="xv-wrap">
+        <div class="xv" data-xv role="group" aria-label="Винтовой компрессор SAAB: при прокрутке корпус раскрывается и узлы расходятся">
+      <video class="xv__video" muted playsinline preload="none" poster="assets/img/c3d-assembled.webp" data-src="assets/video/compressor-explode.mp4" aria-hidden="true"></video>
+      <div class="xv__spots" role="group" aria-label="Узлы компрессора"><button class="xv__spot" type="button" data-part="airend" data-title="Компрессорный блок" data-desc="Сердце компрессора: два винтовых ротора вращаются навстречу друг другу и сжимают воздух." aria-pressed="false" style="--x:28%;--y:46%"><span>Компрессорный блок</span></button><button class="xv__spot" type="button" data-part="motor" data-title="Электродвигатель" data-desc="Вращает винтовой блок. Ребристый корпус охлаждается потоком воздуха." aria-pressed="false" style="--x:55%;--y:47%"><span>Электродвигатель</span></button><button class="xv__spot" type="button" data-part="filters" data-title="Воздушные фильтры" data-desc="Очищают всасываемый воздух от пыли, так винтовая пара и масло служат дольше." aria-pressed="false" style="--x:79%;--y:17%"><span>Воздушные фильтры</span></button><button class="xv__spot" type="button" data-part="body" data-title="Корпус с панелью управления" data-desc="Корпус снижает шум и защищает узлы от пыли, на панели — режимы и аварийная остановка." aria-pressed="false" style="--x:79%;--y:40%"><span>Корпус с панелью управления</span></button><button class="xv__spot" type="button" data-part="cooling" data-title="Система охлаждения" data-desc="Радиатор и вентилятор отводят тепло от масла и сжатого воздуха, чтобы компрессор работал без перегрева в длинную смену." aria-pressed="false" style="--x:93%;--y:55%"><span>Система охлаждения</span></button><button class="xv__spot" type="button" data-part="separator" data-title="Маслоотделитель" data-desc="Отделяет масло от сжатого воздуха и возвращает его в контур смазки." aria-pressed="false" style="--x:54%;--y:80%"><span>Маслоотделитель</span></button></div>
     </div>
+      <figcaption class="xv__note">Концепт-анимация по макету; заменим на ролик реального компрессора SAAB.</figcaption>
+    </figure>
   </div>
 </section>
 
