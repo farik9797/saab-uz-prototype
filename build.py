@@ -220,7 +220,7 @@ def index():
     adv = [("shield-check", "Надёжность оборудования"), ("settings", "Профессиональный сервис"), ("headset", "Поддержка клиентов"),
            ("handshake", "Индивидуальные решения"), ("award", "Опыт и экспертиза")]
     adv_html = "".join(f'<li class="reveal" style="--i:{i}">{icon(ic)}<span>{t}</span></li>' for i, (ic, t) in enumerate(adv))
-    inds = [("Промышленность", "old-image009.webp"), ("Строительство", None), ("Сельское хозяйство", "4sgm.jpg"), ("Производство", "old-image016.webp")]
+    inds = [("Промышленность", "ind-refinery.webp"), ("Строительство", None), ("Сельское хозяйство", "cat-tractor.webp"), ("Производство", "old-image016.webp")]
     ind_html = "".join(f'<li class="reveal" style="--i:{i}">{img_or_ph(img, t, "plate")}<span>{t}</span></li>' for i, (t, img) in enumerate(inds))
     spheres = "".join(f"<option>{t}</option>" for t in ("Промышленность", "Строительство", "Сельское хозяйство", "Пищевое производство", "Мебельное производство", "Склад и логистика", "Водоснабжение"))
     steps = ["Заявка и консультация", "Подбор решения и расчёт стоимости", "Доставка и установка", "Техническая поддержка"]
@@ -235,11 +235,9 @@ def index():
       <p class="lead">Насосное, компрессорное и промышленное оборудование для предприятий, производства, строительства и сельского хозяйства.</p>
       <div class="actions"><a class="btn btn--primary" href="catalog.html">Перейти в каталог {icon("arrow-right")}</a><a class="btn btn--ghost" href="#lead">Получить консультацию</a></div>
     </div>
-    <figure class="hero3__img" data-parallax>
-      <img src="assets/img/old-image009.webp" width="494" height="436" alt="Винтовой компрессор SAAB в шумозащитном корпусе" fetchpriority="high">
-    </figure>
   </div>
-  <p class="container hero3__note">На месте фото встанет видео производства от клиента.</p>
+  <img class="hero3__bg" src="assets/img/hero-factory.webp" width="1920" height="880" alt="" fetchpriority="high">
+  <p class="container hero3__note">Концепт-изображение: на его месте встанет видео или фото производства от клиента.</p>
 </section>
 
 <section class="section--s" id="categories" aria-labelledby="cat-h">
@@ -264,7 +262,7 @@ def index():
     <div class="c3d" data-c3d="assets/js/compressor3d.js">
       <div class="c3d__canvas" data-c3d-canvas></div>
       <svg class="c3d__lines" data-c3d-lines aria-hidden="true"></svg>
-      <img class="c3d__fallback" src="assets/img/old-image009.webp" alt="Винтовой компрессор SAAB" loading="lazy">
+      <img class="c3d__fallback" src="assets/img/c3d-exploded.webp" alt="Винтовой компрессор SAAB в разборе" loading="lazy">
       <div class="c3d__labels" role="group" aria-label="Узлы компрессора">{labels}</div>
     </div>
   </div>
@@ -303,7 +301,7 @@ def index():
 </section>
 
 <section class="dark vband" aria-labelledby="vid-h">
-  <img src="assets/img/old-image016.webp" alt="" loading="lazy">
+  <img src="assets/img/band-gears.webp" alt="" loading="lazy">
   <div class="container vband__in">
     <h2 id="vid-h" class="h-sm">SAAB: технологии для развития бизнеса</h2>
     <button class="vband__play" type="button" disabled aria-describedby="vid-note">{icon("play")}<span class="visually-hidden">Смотреть видео</span></button>
