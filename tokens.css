@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
@@ -9,13 +9,26 @@
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: #17272D; --color-paper-2: #102D3A; --color-paper-3: #0F1E23;
-  --color-ink: #FFFFFF; --color-ink-2: #D5E2E5; --color-muted: #9FB4B9; --color-muted-2: #6E868C;
-  --color-rule: #2C454D; --color-rule-2: #20363D;
-  --color-accent: #27A9A6; --color-accent-ink: #0A1C20; --color-accent-2: #5FD0CD; --color-focus: #5FD0CD;
+  --color-paper: #F3F7F8; --color-paper-2: #FFFFFF; --color-paper-3: #E8EFF1;
+  --color-ink: #17272D; --color-ink-2: #3D545C; --color-muted: #5B7078; --color-muted-2: #8FA2A8;
+  --color-rule: #D6E1E4; --color-rule-2: #E4ECEE;
+  --color-accent: #27A9A6; --color-accent-ink: #FFFFFF; --color-accent-2: #137774; --color-btn: #157E7B; --color-btn-hover: #106866; --color-focus: #137774;
   --color-tile: #F3F7F8; --color-tile-ink: #17272D;
+  --color-white: #FFFFFF; --color-btn-dark-hover: #1A9592; --color-plate-edge: #DCEBEE;
+  --color-shadow: rgb(16 45 58 / 0.3); --color-shadow-teal: rgb(39 169 166 / 0.55); --color-scrim: rgb(12 36 48 / 0.85);
+  --color-glass: rgb(255 255 255 / 0.06); --color-glass-line: rgb(255 255 255 / 0.3); --color-glass-line-2: rgb(255 255 255 / 0.45);
   --font-display: "Onest", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.04em; --display-weight: 500;
+  --tracking-display: -0.02em; --display-weight: 700;
+}
+
+/* тёмные полосы макета: hero, «Инновационные решения», отрасли, видео, сервис, форма, подвал */
+.dark {
+  color-scheme: dark;
+  --color-paper: #102D3A; --color-paper-2: #17272D; --color-paper-3: #0C2430;
+  --color-ink: #FFFFFF; --color-ink-2: #D5E2E5; --color-muted: #A9BCC1; --color-muted-2: #6E868C;
+  --color-rule: #2C4C58; --color-rule-2: #1F3A45;
+  --color-accent-2: #5FD0CD; --color-focus: #5FD0CD;
+  background: var(--color-paper); color: var(--color-ink);
 }

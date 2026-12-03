@@ -1,4 +1,4 @@
-// Прототип сайта SAAB: шапка, появление блоков, узлы компрессора, вкладки, заявка, фильтры, увеличение фото, формы.
+// Прототип сайта SAAB: шапка, появление блоков, 3D-компрессор, подбор, заявка, фильтры, увеличение фото, формы.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -39,26 +39,32 @@
     }, { passive: true });
   }
 
-  // anatomy: the step in the middle of the screen lights its part
-  const anat = $('[data-anat]');
-  if (anat && 'IntersectionObserver' in window) {
-    const steps = $$('.anat__step', anat), dots = $$('.callout', anat);
-    const set = (i) => { anat.dataset.active = i; steps.forEach((s) => s.classList.toggle('is-on', s.dataset.step === i)); dots.forEach((d) => d.classList.toggle('is-on', d.dataset.step === i)); };
-    const so = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && set(e.target.dataset.step)), { rootMargin: '-45% 0px -45% 0px' });
-    steps.forEach((s) => so.observe(s));
-    set('0');
+  // 3D compressor: module loads when the block nears the screen; without WebGL the photo and part buttons stay
+  const c3d = $('[data-c3d]');
+  const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+  if (c3d) {
+    const title = $('[data-c3d-title]'), desc = $('[data-c3d-desc]');
+    const show = (k) => { const b = $(`[data-part="${k}"]`, c3d); if (b) { title.textContent = b.dataset.title; desc.textContent = b.dataset.desc; } };
+    c3d.addEventListener('c3d:part', (ev) => show(ev.detail));
+    $$('[data-part]', c3d).forEach((b) => b.addEventListener('click', () => show(b.dataset.part)));
+    if (gl && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en], o) => {
+        if (!en.isIntersecting) return; o.disconnect();
+        import('./' + c3d.dataset.c3d).then((m) => {
+          const api = m.init(c3d, { reduce: still });
+          // parts fly apart while the block scrolls up to the middle of the screen
+          const onScroll = () => { const r = c3d.getBoundingClientRect(); api.progress((innerHeight - r.top) / (innerHeight * 0.75) - 0.25); };
+          addEventListener('scroll', onScroll, { passive: true }); onScroll();
+        }).catch((err) => console.warn('3D не загрузился', err));
+      }, { rootMargin: '300px' }).observe(c3d);
+    }
   }
 
-  // direction tabs (arrow keys move between tabs)
-  const tabs = $$('[data-tab]');
-  const pick = (b) => tabs.forEach((t) => { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; });
-  tabs.forEach((b, i) => {
-    b.tabIndex = i ? -1 : 0;
-    b.addEventListener('click', () => pick(b));
-    b.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); }
-    });
+  // solution picker: open the catalog filtered by the chosen category
+  $('[data-pick]')?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const cat = new FormData(ev.target).get('cat');
+    location.href = 'catalog.html' + (cat ? '?cat=' + encodeURIComponent(cat) : '');
   });
 
   // request list (localStorage, shared across pages)
