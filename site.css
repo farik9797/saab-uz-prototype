@@ -126,7 +126,6 @@
 .hero3 h1 { font-size: clamp(2.25rem, 4.2vw, 4rem); font-weight: 800; line-height: 1.05; text-transform: uppercase; letter-spacing: 0; max-width: 16ch; overflow-wrap: normal; }
 .hero3 h1 span { display: block; color: var(--color-accent-2); }
 .hero3 .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 46ch; }
-.hero3__note { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
 @media (max-width: 60rem) { .hero3::after { background: var(--color-scrim); } }
 
 .innov { padding-block: var(--space-3xl); background: var(--color-paper); overflow: hidden; }
@@ -155,7 +154,6 @@
 .xv__spot:hover::before, .xv__spot[aria-pressed="true"]::before { background: var(--color-accent-2); }
 .xv__spot:hover span, .xv__spot:focus-visible span, .xv__spot[aria-pressed="true"] span { opacity: 1; }
 .xv__spot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 50%; }
-.xv__note { margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-muted); }
 @media (max-width: 60rem) {
   .innov__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .innov__text { display: contents; }
@@ -210,7 +208,6 @@
 .vband h2 { max-width: 16ch; }
 .vband__play { width: 88px; height: 88px; border-radius: 50%; border: 2px solid var(--color-white); background: var(--color-glass); color: var(--color-white); display: grid; place-items: center; cursor: not-allowed; }
 .vband__play .ico { width: 32px; height: 32px; margin-left: var(--space-2xs); }
-.vband__note { font-size: var(--text-sm); color: var(--color-muted); }
 @media (max-width: 52rem) { .vband__in { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
 
 .pick2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3.5fr) minmax(0, 3.5fr) auto; gap: var(--space-lg); align-items: end; }
@@ -429,6 +426,7 @@
 .kv--big dd { font-size: var(--text-lg); }
 .price--big { font-size: var(--text-lg); }
 .spec-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); }
+.spec-grid h2 { font-size: var(--text-2xl); }
 .spec { width: 100%; border-collapse: collapse; }
 .spec th, .spec td { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; font-weight: 400; vertical-align: top; }
 .spec th { color: var(--color-muted); width: 50%; padding-right: var(--space-md); }

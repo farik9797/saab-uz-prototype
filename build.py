@@ -10,7 +10,7 @@ from pathlib import Path
 
 from data import CONTACT, GROUPS, CATS, PRODUCTS
 
-TBD = "[уточнить]"
+TBD = "по запросу"
 PH1, PH1H = CONTACT["phones"][0]
 NAV = [("index.html", "Главная"), ("catalog.html", "Каталог"), ("about.html", "О компании"), ("service.html", "Сервис"), ("service.html#delivery", "Доставка и оплата"), ("about.html#contacts", "Контакты")]
 COUNT = {k: sum(1 for p in PRODUCTS if p["cat"] == k) for k in CATS}
@@ -29,10 +29,16 @@ def icon(name, cls="ico"):
     return svg.replace("<svg", f'<svg class="{cls}" aria-hidden="true" focusable="false"{extra}', 1)
 
 
+def plural(n, one, few, many):
+    n = abs(n) % 100
+    if 11 <= n <= 14: return many
+    return one if n % 10 == 1 else few if 2 <= n % 10 <= 4 else many
+
+
 def img_or_ph(img, alt, cls="plate"):
     if img:
         return f'<figure class="{cls}"><img src="assets/img/{img}" alt="{e(alt)}" loading="lazy"></figure>'
-    return f'<figure class="ph {cls}"><figcaption><b>{e(alt)}</b>Фото от клиента</figcaption></figure>'
+    return f'<figure class="ph {cls}"><figcaption><b>{e(alt)}</b></figcaption></figure>'
 
 
 def head(title, desc, current):
@@ -116,7 +122,6 @@ def contacts_section():
       <ul class="facts">
         <li><small>Адрес склада и офиса</small><span>{CONTACT['address']}</span></li>
         <li><small>Телефоны</small><span>{phones}</span></li>
-        <li><small>Email</small><span>{TBD}</span></li>
         <li><small>График работы</small><span>{CONTACT['hours']}</span></li>
       </ul>
       <div class="socials">
@@ -154,7 +159,7 @@ def foot():
       <nav aria-label="Каталог, продолжение"><h3 class="footer__h">Ещё категории</h3><ul class="footer__list">{cats2}</ul></nav>
       <nav aria-label="Разделы"><h3 class="footer__h">Разделы</h3><ul class="footer__list">{pages}<li><a href="#">Политика конфиденциальности</a></li></ul></nav>
     </div>
-    <p class="footer__legal">ООО «Аква Стрим», бренд компрессоров <span class="brand-name">SAAB</span>. Прототип для согласования структуры и дизайна, данные с прежних сайтов компании.</p>
+    <p class="footer__legal">ООО «Аква Стрим», бренд компрессоров <span class="brand-name">SAAB</span>.</p>
   </div>
 </footer>
 <div class="specbar" data-specbar aria-live="polite">
@@ -188,7 +193,7 @@ def card(p):
 
 def cat_tile(k, c, i):
     n = COUNT[k]
-    count = f'<span class="measure">{n}</span> моделей в прототипе' if n else "Товары добавит клиент"
+    count = f'<span class="measure">{n}</span> {plural(n, "модель", "модели", "моделей")}' if n else ""
     return f"""<li class="tile reveal" style="--i:{i % 4}"><a href="category.html?cat={k}">
   {img_or_ph(c['img'], c['name'], 'tile__img')}
   <div class="tile__body"><h3>{c['name']}</h3><p>{c['desc']}</p><span class="tile__n">{count}</span></div>
@@ -251,7 +256,6 @@ def index():
     <div class="hero3__dots" role="group" aria-label="Слайды">{dots}</div>
     <p class="hero3__label" data-slide-label aria-live="polite">{HERO[0][0]}</p>
   </div>
-  <p class="container hero3__note">Концепт-видео сгенерированы по макету; заменим на съёмку производства и склада клиента.</p>
 </section>
 
 <section class="section--s" id="categories" aria-labelledby="cat-h">
@@ -278,7 +282,6 @@ def index():
       <video class="xv__video" muted playsinline preload="none" poster="assets/img/c3d-assembled.webp" data-src="assets/video/compressor-explode.mp4" aria-hidden="true"></video>
       <div class="xv__spots" role="group" aria-label="Узлы компрессора">{labels}</div>
     </div>
-      <figcaption class="xv__note">Концепт-анимация по макету; заменим на ролик реального компрессора SAAB.</figcaption>
     </figure>
   </div>
 </section>
@@ -292,7 +295,7 @@ def index():
 
 <section class="section--s about2" id="about" aria-labelledby="about-h">
   <div class="about2__grid">
-    <figure class="plate about2__img"><img src="assets/img/about-warehouse.webp" alt="Концепт-изображение: склад с компрессорами и ресиверами" loading="lazy"></figure>
+    <figure class="plate about2__img"><img src="assets/img/about-warehouse.webp" alt="Склад с компрессорами и ресиверами" loading="lazy"></figure>
     <div class="about2__text">
       <h2 id="about-h">О компании SAAB</h2>
       <p>Мы надёжный поставщик промышленного оборудования в Узбекистане. Предлагаем современные решения для промышленных предприятий, обеспечивая высокое качество, профессиональный сервис и техническую поддержку.</p>
@@ -319,8 +322,7 @@ def index():
   <img src="assets/img/band-gears.webp" alt="" loading="lazy">
   <div class="container vband__in">
     <h2 id="vid-h" class="h-sm">SAAB: технологии для развития бизнеса</h2>
-    <button class="vband__play" type="button" disabled aria-describedby="vid-note">{icon("play")}<span class="visually-hidden">Смотреть видео</span></button>
-    <p id="vid-note" class="vband__note">Видео о компании пришлёт клиент.</p>
+    <button class="vband__play" type="button" disabled>{icon("play")}<span class="visually-hidden">Смотреть видео</span></button>
   </div>
 </section>
 
@@ -357,7 +359,6 @@ def index():
   <div class="container">
     <h2 id="br-h" class="visually-hidden">Бренды</h2>
     <ul class="brands2"><li><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="SAAB Air Compressor"></li><li><span class="brand-name">SHIMGE</span></li></ul>
-    <p class="note center">Только бренды, с которыми работает компания. Остальные логотипы даст клиент.</p>
   </div>
 </section>
 """ + lead_section("Остались вопросы?", "Оставьте заявку, мы свяжемся с вами в ближайшее время.") + foot()
@@ -373,7 +374,7 @@ def catalog():
 <div class="page-head"><div class="container">
   <ol class="crumbs"><li><a href="index.html">Главная</a></li><li aria-current="page">Каталог</li></ol>
   <h1>Каталог оборудования</h1>
-  <p class="lead">16 категорий, {len(PRODUCTS)} моделей с характеристиками в прототипе.</p>
+  <p class="lead">16 категорий, {len(PRODUCTS)} моделей с характеристиками.</p>
 </div></div>
 <section class="section--s" aria-labelledby="tiles-h">
   <div class="container"><h2 id="tiles-h" class="visually-hidden">Категории</h2><ul class="tiles tiles--compact">{tiles}</ul></div>
@@ -416,7 +417,6 @@ def category():
     <div>
       <h1>{c['name']}</h1>
       <p class="lead">Серии DFB, OPV и DAV для непрерывной подачи сжатого воздуха на производстве: мощность от 7,5 до 75 кВт, давление 10 или 15 бар.</p>
-      <p class="note">Страница-шаблон: так же будут устроены все 16 категорий.</p>
     </div>
     <figure class="plate"><img src="assets/img/{c['img']}" width="494" height="436" alt="Винтовой компрессор SAAB в шумозащитном корпусе" fetchpriority="high"></figure>
   </div>
@@ -484,7 +484,6 @@ def product():
         <figure class="plate"><img src="assets/img/{p['img']}" width="494" height="436" alt="Винтовой компрессор SAAB DFB 30A" fetchpriority="high"></figure>
         <span class="gallery__zoom">{icon("zoom-in")}</span>
       </button>
-      <p class="note">Галерея и просмотр 360° появятся, когда клиент пришлёт фото модели с разных сторон.</p>
     </div>
     <div>
       <h1>Винтовой компрессор <span class="brand-name">SAAB</span> DFB 30A</h1>
@@ -498,7 +497,7 @@ def product():
 </div>
 <section class="section" aria-labelledby="spec-h">
   <div class="container spec-grid">
-    <div><h2 id="spec-h">Характеристики</h2><p class="note">С прежнего сайта; остальное из паспорта модели.</p></div>
+    <div><h2 id="spec-h">Характеристики</h2></div>
     <table class="spec"><tbody>{rows}</tbody></table>
   </div>
 </section>
@@ -506,7 +505,6 @@ def product():
   <div class="container rows-wrap">
     <div><h2 id="desc-h">Описание и применение</h2></div>
     <ul class="rows">
-      <li><h3>Описание</h3><p>Полное описание модели клиент даст по паспорту производителя {TBD}</p></li>
       <li><h3>Где применяется</h3><p>Производственные цеха, линии упаковки, мебельные и покрасочные участки, автосервисы с несколькими постами.</p></li>
       <li><h3>С чем ставят</h3><p>Осушитель, магистральные фильтры и ресивер на 500 или 1000 л.</p></li>
     </ul>
@@ -514,7 +512,7 @@ def product():
 </section>
 <section class="section" aria-labelledby="doc-h">
   <div class="container">
-    <div class="head"><h2 id="doc-h">Документация</h2><p class="lead">Файлы предоставит клиент.</p></div>
+    <div class="head"><h2 id="doc-h">Документация</h2></div>
     <ul class="docs"><li><span>Паспорт серии DFB</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li><li><span>Схема подключения</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li></ul>
   </div>
 </section>
@@ -550,14 +548,14 @@ def about():
 </section>
 <section class="section" aria-labelledby="ph-h">
   <div class="container">
-    <div class="head"><h2 id="ph-h">Склад и команда</h2><p class="lead">Реальные фото склада, оборудования и сотрудников: от клиента.</p></div>
+    <div class="head"><h2 id="ph-h">Склад и команда</h2></div>
     <ul class="gallery3">
       <li>{img_or_ph(None, "Склад в Ташкенте")}</li><li>{img_or_ph(None, "Команда SAAB")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-45.webp", "Фильтры и расходники на складе")}</li>
     </ul>
   </div>
 </section>
 <section class="section" aria-labelledby="geo-h">
-  <div class="container rows-wrap"><div><h2 id="geo-h">География работы</h2></div><ul class="rows"><li><h3>Узбекистан</h3><p>Склад в Ташкенте, доставка в регионы. Список областей и сроки {TBD}</p></li></ul></div>
+  <div class="container rows-wrap"><div><h2 id="geo-h">География работы</h2></div><ul class="rows"><li><h3>Узбекистан</h3><p>Склад в Ташкенте, доставка в регионы.</p></li></ul></div>
 </section>
 """ + lead_section("Свяжитесь с нами") + contacts_section() + foot()
 
@@ -584,7 +582,7 @@ def service():
   </div>
 </section>
 <section class="section" aria-labelledby="kinds-h">
-  <div class="container"><div class="head"><h2 id="kinds-h">Виды услуг</h2><p class="lead">Перечень подтверждает клиент: только фактически оказываемые услуги.</p></div><ul class="advs">{kinds_html}</ul></div>
+  <div class="container"><div class="head"><h2 id="kinds-h">Виды услуг</h2></div><ul class="advs">{kinds_html}</ul></div>
 </section>
 <section class="section" aria-labelledby="proc-h">
   <div class="container"><div class="head"><h2 id="proc-h">Как обратиться</h2></div>
@@ -597,13 +595,13 @@ def service():
   </div>
 </section>
 <section class="section" aria-labelledby="sp-h">
-  <div class="container"><div class="head"><h2 id="sp-h">Специалисты</h2><p class="lead">Фото сервисной команды и работ: от клиента.</p></div>
-    <ul class="gallery3"><li>{img_or_ph("service-engineer.webp", "Сервисный инженер обслуживает винтовой компрессор (концепт-изображение)")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-46.webp", "Сепараторный фильтр для винтового компрессора")}</li><li>{img_or_ph("old-image010.webp", "Запчасти компрессорных головок")}</li></ul>
+  <div class="container"><div class="head"><h2 id="sp-h">Специалисты</h2></div>
+    <ul class="gallery3"><li>{img_or_ph("service-engineer.webp", "Сервисный инженер обслуживает винтовой компрессор")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-46.webp", "Сепараторный фильтр для винтового компрессора")}</li><li>{img_or_ph("old-image010.webp", "Запчасти компрессорных головок")}</li></ul>
   </div>
 </section>
 <section class="section" id="delivery" aria-labelledby="del-h">
   <div class="container rows-wrap">
-    <div><h2 id="del-h">Доставка и оплата</h2><p class="note">Условия с shimge-uzbekistan.uz, клиент подтверждает для SAAB.</p></div>
+    <div><h2 id="del-h">Доставка и оплата</h2></div>
     <ul class="rows">
       <li><h3>Самовывоз</h3><p>Со склада: {CONTACT['address']}.</p></li>
       <li><h3>Доставка</h3><p>Во все области через BTS, Fargo, Express или грузовым транспортом до объекта.</p></li>
