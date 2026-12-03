@@ -128,7 +128,7 @@
 .callout.is-on { opacity: 1; background: var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 0 0 8px color-mix(in oklab, var(--color-accent) 30%, transparent); }
 .anat .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .anat__steps { list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
-.anat__step { min-height: 38dvh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-xs); padding-left: var(--space-lg); border-left: 2px solid var(--color-rule); opacity: 0.45; transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.anat__step { min-height: 38dvh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-xs); padding-left: var(--space-lg); border-left: 2px solid var(--color-rule); opacity: 0.72; transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .anat__step.is-on { opacity: 1; border-left-color: var(--color-accent); }
 .anat__step h3 .measure { color: var(--color-accent-2); font-size: var(--text-sm); }
 .anat__step p { color: var(--color-ink-2); max-width: 40ch; }
