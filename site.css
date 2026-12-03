@@ -430,8 +430,6 @@
 .spec { width: 100%; border-collapse: collapse; }
 .spec th, .spec td { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; font-weight: 400; vertical-align: top; }
 .spec th { color: var(--color-muted); width: 50%; padding-right: var(--space-md); }
-.docs { list-style: none; margin: 0; padding: 0; }
-.docs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-lg); align-items: center; padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .zoom { max-width: min(92vw, 1100px); padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: 8px; background: var(--color-tile); }
 .zoom::backdrop { background: color-mix(in oklab, var(--color-paper-3) 85%, transparent); }
 .zoom img { display: block; max-width: 100%; max-height: 80dvh; margin: 0 auto; }

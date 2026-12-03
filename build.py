@@ -501,21 +501,6 @@ def product():
     <table class="spec"><tbody>{rows}</tbody></table>
   </div>
 </section>
-<section class="section" aria-labelledby="desc-h">
-  <div class="container rows-wrap">
-    <div><h2 id="desc-h">Описание и применение</h2></div>
-    <ul class="rows">
-      <li><h3>Где применяется</h3><p>Производственные цеха, линии упаковки, мебельные и покрасочные участки, автосервисы с несколькими постами.</p></li>
-      <li><h3>С чем ставят</h3><p>Осушитель, магистральные фильтры и ресивер на 500 или 1000 л.</p></li>
-    </ul>
-  </div>
-</section>
-<section class="section" aria-labelledby="doc-h">
-  <div class="container">
-    <div class="head"><h2 id="doc-h">Документация</h2></div>
-    <ul class="docs"><li><span>Паспорт серии DFB</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li><li><span>Схема подключения</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li></ul>
-  </div>
-</section>
 <section class="section" aria-labelledby="rel-h">
   <div class="container">
     <div class="head"><h2 id="rel-h">Похожие товары и комплектация</h2></div>
