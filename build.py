@@ -1,48 +1,51 @@
-"""Генератор прототипа каталога компании SAAB (импорт оборудования, Узбекистан).
-Запуск: python3 build.py  (пишет index.html, catalog.html, product.html, services.html)
-Категории: список клиента от 03.12.2026. Модели с ТТХ: пока только насосы SHIMGE из прежнего проекта,
-бренды в ассортименте SAAB уточняются. Контакты, логотип и цвета: [уточнить].
+"""Генератор прототипа сайта SAAB по ТЗ клиента (03.12.2026).
+Запуск: python3 build.py  (пишет index, catalog, category, product, about, service)
+Данные: data.py. Иконки: assets/icons (Lucide, Simple Icons), вставляются в HTML при сборке.
+Видео и 3D-моделей от клиента пока нет: в их местах фото и пометки.
 """
 import json
+import re
 from html import escape as e
+from pathlib import Path
+
+from data import CONTACT, GROUPS, CATS, PRODUCTS
 
 TBD = "[уточнить]"
-# Контакты и условия: с shimge-uzbekistan.uz, это сайт той же компании SAAB (подтверждено 03.12.2026).
-PHONE, PHONE_HREF = "+998 97 743 37 38", "+998977433738"
-ADDRESS = "Ташкент, Карасарайская улица"
-
-# 16 категорий клиента, сгруппированы в 5 направлений (группировку подтверждает клиент).
-GROUPS = [
-    ("pumps", "Насосы", [("centrifugal", "Центробежный насос"), ("borehole", "Скважинный насос"), ("submersible", "Погружной насос"), ("vertical", "Вертикальный насос")]),
-    ("air", "Компрессоры и подготовка воздуха", [("screw", "Винтовой компрессор"), ("piston", "Поршневой компрессор"), ("dryer", "Осушитель"), ("filter", "Магистральный фильтр"), ("receiver", "Ресивер")]),
-    ("power", "Электропитание", [("generator", "Генератор"), ("stabilizer", "Стабилизатор")]),
-    ("warehouse", "Складская техника", [("stacker", "Штабелер"), ("pallet", "Рохля")]),
-    ("garden", "Сельхоз и садовая техника", [("tractor", "Дизельный трактор"), ("mower", "Газонокосилка"), ("motopump", "Мотопомпа")]),
-]
-CATNAME = {k: n for _, _, cs in GROUPS for k, n in cs}
-NCATS = len(CATNAME)
-
-# q: м³/ч, h: м, p: кВт. ТТХ из исходника сайта SHIMGE (equipmentData.ts), сверить с паспортами.
-MODELS = [
-    dict(id="blt16", name="BLT 16-8", full="Вертикальный многоступенчатый насос SHIMGE BLT 16-8", cat="vertical", line="Нержавеющая сталь AISI 304", q=16, h=110, p=11, img="blt16.webp"),
-    dict(id="blt32", name="BLT 32-5", full="Вертикальный многоступенчатый насос SHIMGE BLT 32-5", cat="vertical", line="Нержавеющая сталь AISI 304", q=32, h=75, p=15, img="blt32.webp"),
-    dict(id="blt4", name="BLT 4-12", full="Вертикальный насос высокого давления SHIMGE BLT 4-12", cat="vertical", line="Высокого давления", q=4, h=114, p=3, img="blt4.webp"),
-    dict(id="4sgm", name="4SGm 4/18", full="Скважинный насос SHIMGE 4SGm 4/18", cat="borehole", line="Скважина 4 дюйма", q=6, h=135, p=1.5, img="4sgm.jpg"),
-    dict(id="200qj", name="200QJ 25-70", full="Скважинный насос SHIMGE 200QJ 25-70", cat="borehole", line="Скважина 8 дюймов", q=25, h=70, p=7.5, img="200qj.webp"),
-    dict(id="qdx", name="QDX 1.5-32-0.75", full="Погружной насос SHIMGE QDX 1.5-32-0.75", cat="submersible", line="С поплавковым выключателем", q=5, h=33, p=0.75, img="qdx.jpg"),
-    dict(id="wq50", name="50WQ15-15-4", full="Погружной дренажно-фекальный насос SHIMGE 50WQ15-15-4", cat="submersible", line="Проход частиц до 35 мм", q=35, h=15, p=4, img="wq.jpg"),
-    dict(id="wqd", name="WQD 10-10 CUT", full="Погружной фекальный насос SHIMGE WQD 10-10 с ножом", cat="submersible", line="С режущим ножом", q=16, h=14, p=0.75, img="wq.jpg"),
-]
-
-NAV = [("catalog.html", "Каталог"), ("index.html#solutions", "Отрасли"), ("services.html", "Услуги"), ("index.html#about", "О компании"), ("index.html#contacts", "Контакты")]
+PH1, PH1H = CONTACT["phones"][0]
+NAV = [("index.html", "Главная"), ("catalog.html", "Каталог"), ("about.html", "О компании"), ("service.html", "Сервис"), ("service.html#delivery", "Доставка и оплата"), ("index.html#contacts", "Контакты")]
+COUNT = {k: sum(1 for p in PRODUCTS if p["cat"] == k) for k in CATS}
+BYID = {p["id"]: p for p in PRODUCTS}
+BRAND_ICONS = ("whatsapp", "telegram", "instagram")
 
 
-def fmt(x):
-    return f"{x:g}".replace(".", ",")
+def icon(name, cls="ico"):
+    svg = Path(f"assets/icons/{name}.svg").read_text()
+    svg = re.sub(r"<!--.*?-->\s*", "", svg, flags=re.S)
+    svg = re.sub(r"<title>.*?</title>", "", svg)
+    if name in BRAND_ICONS:
+        svg = re.sub(r'\s(width|height|fill)="[^"]*"', "", svg)
+    svg = re.sub(r'\sclass="[^"]*"', "", svg, count=1)
+    extra = ' fill="currentColor"' if name in BRAND_ICONS else ""
+    return svg.replace("<svg", f'<svg class="{cls}" aria-hidden="true" focusable="false"{extra}', 1)
+
+
+def img_or_ph(img, alt, cls="plate"):
+    if img:
+        return f'<figure class="{cls}"><img src="assets/img/{img}" alt="{e(alt)}" loading="lazy"></figure>'
+    return f'<figure class="ph {cls}"><figcaption><b>{e(alt)}</b>Фото от клиента</figcaption></figure>'
 
 
 def head(title, desc, current):
-    links = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    links = []
+    for h, t in NAV:
+        cur = ' aria-current="page"' if h == current else ""
+        if h == "catalog.html":
+            mega = "".join(
+                f'<li><a href="category.html?cat={k}">{img_or_ph(c["img"], c["name"], "mega__img")}<span>{c["name"]}</span></a></li>'
+                for k, c in CATS.items())
+            links.append(f'<li class="has-mega"><a href="{h}"{cur}>{t}</a><div class="mega"><ul class="mega__grid">{mega}</ul></div></li>')
+        else:
+            links.append(f'<li><a href="{h}"{cur}>{t}</a></li>')
     return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -52,7 +55,7 @@ def head(title, desc, current):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -60,12 +63,12 @@ def head(title, desc, current):
 <a class="skip" href="#main">К содержанию</a>
 <header class="nav" data-nav>
   <div class="container nav__in">
-    <a class="wordmark brand-name" href="index.html" aria-label="SAAB, на главную">SAAB<small>Оборудование для бизнеса</small></a>
-    <nav aria-label="Основное меню"><ul class="nav__links" id="menu">{links}</ul></nav>
+    <a class="nav__logo" href="index.html"><img src="assets/img/saab-logo.png" width="692" height="190" alt="SAAB, на главную"></a>
+    <nav aria-label="Основное меню"><ul class="nav__links" id="menu">{''.join(links)}</ul></nav>
     <div class="nav__end">
-      <div class="lang"><a href="#" aria-current="true" lang="ru">Рус</a><a href="#" lang="uz">Oʻz</a></div>
-      <a class="nav__tel" href="tel:{PHONE_HREF}">{PHONE}</a>
-      <a class="btn btn--primary btn--sm" href="#rfq">Запрос КП</a>
+      <a class="nav__tel" href="tel:{PH1H}">{icon("phone")}<span>{PH1}</span></a>
+      <a class="nav__wa" href="{CONTACT['whatsapp']}" aria-label="Написать в WhatsApp">{icon("whatsapp")}</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="#lead">Заказать звонок</a>
       <button class="btn btn--sm nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Меню</button>
     </div>
   </div>
@@ -74,309 +77,549 @@ def head(title, desc, current):
 """
 
 
-def rfq_section(title="Запросите коммерческое предложение"):
+def cat_options():
+    return "".join(f'<optgroup label="{g}">' + "".join(f"<option>{n}</option>" for k, n, *_ in cs) + "</optgroup>" for _, g, cs in GROUPS)
+
+
+def lead_section(title="Получите коммерческое предложение", note="Ответим в рабочее время и пришлём предложение с ценами и сроками."):
     return f"""
-<section class="band" id="rfq" aria-labelledby="rfq-h">
+<section class="band" id="lead" aria-labelledby="lead-h">
   <div class="container close">
-    <div id="contacts">
-      <h2 id="rfq-h">{title}</h2>
-      <ul class="facts">
-        <li><small>Отдел продаж и склад</small><a class="link" href="tel:{PHONE_HREF}">{PHONE}</a></li>
-        <li><small>Часы работы</small><span>С понедельника по субботу, <span class="measure">9:00</span> до <span class="measure">18:00</span> по Ташкенту</span></li>
-        <li><small>Склад и самовывоз</small><span>{ADDRESS}</span></li>
-        <li><small>Telegram</small><a class="link" href="https://t.me/Rustamshimge">@Rustamshimge</a></li>
-      </ul>
+    <div>
+      <h2 id="lead-h">{title}</h2>
+      <p class="lead muted-lead">{note}</p>
+      <p class="form__spec" data-spec-summary hidden></p>
     </div>
     <form class="form" data-endpoint="" novalidate>
-      <p class="form__spec" data-spec-summary hidden></p>
-      <div class="field"><label for="f-name">Компания или имя</label><input id="f-name" name="name" autocomplete="organization" required></div>
+      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-org">Название компании</label><input id="f-org" name="company" autocomplete="organization"></div>
       <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required></div>
-      <div class="field wide"><label for="f-msg">Что нужно</label><textarea id="f-msg" name="message" placeholder="Оборудование, количество или задача: объект, параметры, сроки"></textarea></div>
-      <div class="field wide"><label for="f-file">Опросный лист или ТЗ</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
+      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+      <div class="field wide"><label for="f-cat">Интересующая категория</label><select id="f-cat" name="category"><option value="">Выберите категорию</option>{cat_options()}</select></div>
+      <div class="field wide"><label for="f-msg">Комментарий</label><textarea id="f-msg" name="message" placeholder="Модель, количество или задача: объект, параметры, сроки"></textarea></div>
+      <div class="field wide"><label for="f-file">Техническое задание или спецификация</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
       <label class="check wide"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
-      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить запрос</button><p class="form__help" aria-live="polite"></p></div>
+      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку</button><p class="form__help" aria-live="polite"></p></div>
     </form>
   </div>
 </section>
 """
 
 
+def contacts_section():
+    phones = "".join(f'<a class="link" href="tel:{h}">{p}</a><br>' for p, h in CONTACT["phones"])
+    return f"""
+<section class="section" id="contacts" aria-labelledby="ct-h">
+  <div class="container contacts">
+    <div>
+      <h2 id="ct-h">Контакты</h2>
+      <ul class="facts">
+        <li><small>Адрес склада и офиса</small><span>{CONTACT['address']}</span></li>
+        <li><small>Телефоны</small><span>{phones}</span></li>
+        <li><small>Email</small><span>{TBD}</span></li>
+        <li><small>График работы</small><span>{CONTACT['hours']}</span></li>
+      </ul>
+      <div class="socials">
+        <a class="btn btn--sm" href="{CONTACT['whatsapp']}">{icon("whatsapp")} WhatsApp</a>
+        <a class="btn btn--sm" href="{CONTACT['telegram'][1]}">{icon("telegram")} Telegram</a>
+        <a class="btn btn--sm" href="{CONTACT['instagram'][1]}">{icon("instagram")} Instagram</a>
+      </div>
+    </div>
+    <div class="map"><iframe title="Карта: {e(CONTACT['address'])}" src="{CONTACT['map']}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+  </div>
+</section>
+"""
+
+
 def foot():
-    links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
+    items = list(CATS.items())
+    cats = "".join(f'<li><a href="category.html?cat={k}">{c["name"]}</a></li>' for k, c in items[:8])
+    cats2 = "".join(f'<li><a href="category.html?cat={k}">{c["name"]}</a></li>' for k, c in items[8:])
+    pages = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:])
     return f"""</main>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
-      <a class="wordmark brand-name" href="index.html">SAAB<small>Оборудование для бизнеса</small></a>
       <div>
-        <p>SAAB: импорт и продажа насосного, компрессорного и промышленного оборудования, складской, строительной и садовой техники в Узбекистане. Склад и отдел продаж: {ADDRESS}, телефон {PHONE}. Доставка во все области.</p>
-        <ul class="footer__links">{links}<li><a href="#">Политика конфиденциальности</a></li></ul>
+        <img src="assets/img/saab-logo.png" width="692" height="190" alt="SAAB">
+        <p>Импорт и продажа насосного, компрессорного и промышленного оборудования, складской, строительной и садовой техники.</p>
+        <p><a class="link" href="tel:{PH1H}">{PH1}</a><br>{CONTACT['address']}<br>{CONTACT['hours']}</p>
+        <div class="socials socials--plain">
+          <a href="{CONTACT['whatsapp']}" aria-label="WhatsApp">{icon("whatsapp")}</a>
+          <a href="{CONTACT['telegram'][1]}" aria-label="Telegram">{icon("telegram")}</a>
+          <a href="{CONTACT['instagram'][1]}" aria-label="Instagram">{icon("instagram")}</a>
+        </div>
       </div>
+      <nav aria-label="Каталог"><h3 class="footer__h">Каталог</h3><ul class="footer__list">{cats}</ul></nav>
+      <nav aria-label="Каталог, продолжение"><h3 class="footer__h">Ещё категории</h3><ul class="footer__list">{cats2}</ul></nav>
+      <nav aria-label="Разделы"><h3 class="footer__h">Разделы</h3><ul class="footer__list">{pages}<li><a href="#">Политика конфиденциальности</a></li></ul></nav>
     </div>
-    <p class="footer__legal">Прототип для согласования структуры и дизайна. Модели насосов взяты для примера; бренды по категориям и логотип уточняются.</p>
+    <p class="footer__legal">ООО «Аква Стрим», бренд компрессоров <span class="brand-name">SAAB</span>. Прототип для согласования структуры и дизайна, данные с прежних сайтов компании.</p>
   </div>
 </footer>
 <div class="specbar" data-specbar aria-live="polite">
   <div class="container specbar__in">
-    <p>В спецификации <span class="measure" data-spec-count>0</span> <span data-spec-word>позиций</span></p>
+    <p>В заявке <span class="measure" data-spec-count>0</span> <span data-spec-word>позиций</span></p>
     <button class="btn btn--sm" type="button" data-spec-clear>Очистить</button>
-    <a class="btn btn--primary btn--sm" href="#rfq">Запросить КП</a>
+    <a class="btn btn--primary btn--sm" href="#lead">Получить предложение</a>
   </div>
 </div>
-<script>window.SAAB_MODELS = {json.dumps({m['id']: m['name'] for m in MODELS}, ensure_ascii=False)};</script>
+<dialog class="zoom" data-zoom><form method="dialog"><button class="btn btn--sm" type="submit">Закрыть</button></form></dialog>
+<script>window.SAAB_MODELS = {json.dumps({p['id']: p['short'] for p in PRODUCTS}, ensure_ascii=False)};</script>
 <script src="app.js"></script>
 </body>
 </html>
 """
 
 
-def model_rows():
-    return "\n".join(f"""<tr data-q="{m['q']}" data-h="{m['h']}" data-p="{m['p']}" data-cat="{m['cat']}">
-  <td><div class="model"><figure class="plate thumb"><img src="assets/img/{m['img']}" alt="" loading="lazy" width="56" height="56"></figure><div><a class="brand-name" href="product.html">{e(m['name'])}</a><small>{CATNAME[m['cat']]}</small></div></div></td>
-  <td class="measure">{fmt(m['q'])}</td><td class="measure">{fmt(m['h'])}</td><td class="measure">{fmt(m['p'])}</td>
-  <td data-needs-js><button class="btn btn--sm" type="button" data-add="{m['id']}" aria-label="Добавить {e(m['name'])} в спецификацию">В спецификацию</button></td>
-</tr>""" for m in MODELS)
+def card(p):
+    kv = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["specs"])
+    return f"""<li class="card reveal" data-cat="{p['cat']}" data-p="{p['p']}" data-flow="{p['flow']}" data-bar="{p['bar']}" data-name="{e(p['short'])}">
+  <figure class="plate"><img src="assets/img/{p['img']}" alt="{e(p['name'])}" loading="lazy"></figure>
+  <div class="card__body">
+    <small>{CATS[p['cat']]['name']}</small>
+    <h3><a class="card__title brand-name" href="product.html">{e(p["name"]).replace(" SAAB", "")}</a></h3>
+    <dl class="kv">{kv}</dl>
+    <p class="price">Цена по запросу</p>
+  </div>
+  <div class="card__actions"><a class="btn btn--sm" href="product.html">Подробнее</a><button class="btn btn--sm btn--primary" type="button" data-add="{p['id']}" aria-label="Получить предложение на {e(p['short'])}">Получить предложение</button></div>
+</li>"""
 
 
-TABLE_HEAD = '<thead><tr><th scope="col">Модель</th><th scope="col" class="r">Q, м³/ч</th><th scope="col" class="r">H, м</th><th scope="col" class="r">P, кВт</th><th scope="col" data-needs-js><span class="visually-hidden">Действие</span></th></tr></thead>'
-
-
-def groups_html():
-    return "".join(
-        f"<li><h3>{g}</h3><p>{', '.join(f'<a class=\"link\" href=\"catalog.html?cat={k}\">{n}</a>' for k, n in cs)}</p></li>"
-        for _, g, cs in GROUPS)
+def cat_tile(k, c, i):
+    n = COUNT[k]
+    count = f'<span class="measure">{n}</span> моделей в прототипе' if n else "Товары добавит клиент"
+    return f"""<li class="tile reveal" style="--i:{i % 4}"><a href="category.html?cat={k}">
+  {img_or_ph(c['img'], c['name'], 'tile__img')}
+  <div class="tile__body"><h3>{c['name']}</h3><p>{c['desc']}</p><span class="tile__n">{count}</span></div>
+</a></li>"""
 
 
 def index():
-    panels = [
-        ("4sgm.jpg", "Сельское хозяйство", "Скважинные и погружные насосы для орошения и водозабора, мотопомпы, дизельные тракторы.", "borehole", "Скважинный насос SHIMGE 4SGm с кабелем и пультом"),
-        ("blt16.webp", "Пищевое и мебельное производство", "Вертикальные насосы для водоподготовки, компрессоры, осушители и фильтры для чистого сжатого воздуха.", "vertical", "Вертикальный многоступенчатый насос SHIMGE BLT 16-8"),
-        ("wq.jpg", "Строительство", "Погружные насосы для откачки воды, генераторы и стабилизаторы для площадки.", "submersible", "Погружные дренажно-фекальные насосы SHIMGE"),
-        ("station2.jpg", "Водоснабжение объектов", "Группы вертикальных насосов для повышения давления в зданиях и на предприятиях.", "vertical", "Насосная установка из трёх вертикальных насосов"),
-    ]
-    panel_html = "".join(f"""<article class="panel" data-panel="assets/img/{img}" data-alt="{e(alt)}">
-  <figure class="plate"><img src="assets/img/{img}" alt="{e(alt)}" loading="lazy"></figure>
-  <h3>{t}</h3><p>{d}</p><p><a class="link" href="catalog.html?cat={k}">Оборудование в каталоге</a></p>
-</article>""" for img, t, d, k, alt in panels)
-    approach = [
-        ("Широкий выбор", f"{NCATS} категорий: насосы, компрессоры, подготовка воздуха, генераторы, стабилизаторы, складская и садовая техника."),
-        ("Консультация", "Подбираем оборудование под задачу и объект."),
-        ("Комплексный подход", "Насос, компрессор, питание и складская техника для одного объекта в одной заявке."),
-        ("Доставка и сервис", "Склад в Ташкенте, доставка во все области Узбекистана, гарантия и запчасти."),
-    ]
-    rows = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in approach)
-    return head("SAAB | насосы, компрессоры и промышленное оборудование в Узбекистане", "SAAB: импорт и продажа насосов, компрессоров, генераторов, стабилизаторов, складской и садовой техники. Подбор и консультация, Ташкент.", "index.html") + f"""
-<section class="hero" aria-labelledby="hero-h">
-  <div class="container hero__grid">
-    <div>
-      <h1 id="hero-h"><span class="hero__fig"><span class="measure">{NCATS}</span><span>категорий оборудования</span></span>Надёжное оборудование для вашего бизнеса</h1>
-      <p class="lead">Насосы, компрессоры и промышленное оборудование для сельского хозяйства, производства и строительства в Узбекистане.</p>
-      <div class="actions"><a class="btn btn--primary" href="catalog.html">Открыть каталог</a><a class="btn" href="#rfq">Отправить опросный лист</a></div>
+    tiles = "".join(cat_tile(k, c, i) for i, (k, c) in enumerate(CATS.items()))
+    popular = "".join(card(BYID[i]) for i in ("screw-4", "screw-20", "piston-9", "piston-29", "dryer-3", "receiver-500", "blt16", "4sgm"))
+    adv = [("package", "Широкий ассортимент", "16 категорий: компрессоры, насосы, электроснабжение, складская и садовая техника."),
+           ("handshake", "Надёжные поставщики", "Компрессоры под собственным брендом и насосы проверенных производителей."),
+           ("headset", "Профессиональная консультация", "Отвечаем на вопросы по подбору, монтажу и эксплуатации."),
+           ("sliders-horizontal", "Подбор под задачу", "Считаем расход, давление и мощность под ваш объект."),
+           ("shield-check", "Гарантия и сервис", "Гарантийное обслуживание, ТО и ремонт компрессоров."),
+           ("layers", "Комплексное решение", "Компрессор, осушитель, фильтры, ресивер и питание в одной заявке.")]
+    adv_html = "".join(f'<li class="adv reveal" style="--i:{i % 3}">{icon(ic)}<h3>{t}</h3><p>{d}</p></li>' for i, (ic, t, d) in enumerate(adv))
+    inds = [("Промышленное производство", "Сжатый воздух для пневмоинструмента, линий и станков.", "old-image009.webp"),
+            ("Сельское хозяйство", "Скважинные насосы для полива, мотопомпы, тракторы.", "4sgm.jpg"),
+            ("Строительство", "Компрессоры для пневмоинструмента, дренажные насосы, генераторы.", None),
+            ("Пищевая промышленность", "Безмасляные компрессоры и чистый сухой воздух для упаковки и розлива.", "old-image016.webp"),
+            ("Мебельное производство", "Компрессоры и осушители для покрасочных камер и пневмостеплеров.", None),
+            ("Складская логистика", "Штабелеры и рохли для работы с паллетами.", None),
+            ("Инженерные системы", "Насосы повышения давления и водоснабжения зданий.", "station2.jpg")]
+    ind_html = "".join(f'<li class="ind reveal" style="--i:{i % 4}">{img_or_ph(img, t, "ind__img")}<h3>{t}</h3><p>{d}</p></li>' for i, (t, d, img) in enumerate(inds))
+    tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="dir-{k}" id="tab-{k}" data-tab>{g}</button>' for i, (k, g, _) in enumerate(GROUPS))
+    panes = "".join(
+        f'<div class="dirpane" role="tabpanel" id="dir-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}><ul class="dirlist">'
+        + "".join(f'<li><a href="category.html?cat={ck}">{cn}</a><span>{cd}</span></li>' for ck, cn, cd, _ in cs)
+        + '</ul><a class="btn btn--primary" href="#lead">Обратиться к специалисту</a></div>'
+        for i, (k, g, cs) in enumerate(GROUPS))
+    steps = [("inbox", "Получаем заявку", "По телефону, в мессенджере или через форму на сайте."),
+             ("search", "Подбираем оборудование", "Уточняем задачу и параметры объекта."),
+             ("file-check", "Согласовываем предложение", "Модели, цены, сроки и условия оплаты."),
+             ("truck", "Организуем поставку", "Отгрузка со склада и доставка до объекта.")]
+    steps_html = "".join(f'<li>{icon(ic)}<h3><span class="step__n measure">0{i + 1}</span> {t}</h3><p>{d}</p></li>' for i, (ic, t, d) in enumerate(steps))
+    parts = [("Компрессорный блок", "Цилиндры с воздушными фильтрами на головке", 28, 18),
+             ("Ограждение ремённой передачи", "Защита шкивов, ремня и вентилятора охлаждения", 62, 32),
+             ("Блок давления", "Манометр, краны и выход сжатого воздуха", 23, 42),
+             ("Ресивер", "Горизонтальный бак: запас воздуха и сглаживание пульсаций", 55, 62),
+             ("Колёсная база", "Перемещение по цеху без подъёмной техники", 36, 84)]
+    callouts = "".join(f'<li class="callout" style="--x:{x}%;--y:{y}%" data-step="{i}"><span class="measure">0{i + 1}</span></li>' for i, (t, d, x, y) in enumerate(parts))
+    steps_txt = "".join(f'<li class="anat__step" data-step="{i}"><h3><span class="measure">0{i + 1}</span> {t}</h3><p>{d}</p></li>' for i, (t, d, *_) in enumerate(parts))
+    return head("SAAB | компрессоры, насосы и промышленное оборудование в Ташкенте", "SAAB: винтовые и поршневые компрессоры, осушители, фильтры, ресиверы, насосы, генераторы, стабилизаторы, складская и садовая техника. Подбор, поставка, сервис.", "index.html") + f"""
+<section class="hero2" aria-labelledby="hero-h">
+  <div class="container hero2__grid">
+    <div class="hero2__text">
+      <h1 id="hero-h">Надёжное оборудование для вашего бизнеса</h1>
+      <p class="lead">С 2013 года поставляем насосное, компрессорное и промышленное оборудование для производства, строительства и сельского хозяйства.</p>
+      <div class="actions"><a class="btn btn--primary" href="catalog.html">Перейти в каталог</a><a class="btn" href="#lead">Получить консультацию</a></div>
     </div>
-    <div class="hero__visual framed ticks">
-      <figure class="plate">
-        <img src="assets/img/blt16.webp" width="400" height="225" alt="Вертикальный многоступенчатый насос SHIMGE BLT 16-8" fetchpriority="high">
-        <figcaption class="strip">
-          <div><small>Модель</small><b class="brand-name">BLT 16-8</b></div>
-          <div><small>Напор</small><b class="measure">110 м</b></div>
-          <div><small>Подача</small><b class="measure">16 м³/ч</b></div>
-        </figcaption>
+    <figure class="hero2__obj" data-parallax>
+      <img src="assets/img/old-photo_2023-09-16_11-25-16.webp" width="1200" height="1200" alt="Поршневой компрессор SAAB с горизонтальным ресивером на колёсной базе" fetchpriority="high">
+    </figure>
+  </div>
+  <p class="container hero2__note">Здесь встанет зацикленное видео производства с отдельной мобильной версией: исходники от клиента.</p>
+</section>
+
+<section class="section" id="categories" aria-labelledby="cat-h">
+  <div class="container">
+    <div class="head"><h2 id="cat-h">Оборудование для любых производственных задач</h2><p class="lead">16 категорий в пяти направлениях. Фото для пустых карточек пришлёт клиент.</p></div>
+    <ul class="tiles">{tiles}</ul>
+  </div>
+</section>
+
+<section class="section anat" aria-labelledby="anat-h" data-anat>
+  <div class="container anat__grid">
+    <div class="anat__sticky">
+      <figure class="anat__fig">
+        <img src="assets/img/old-photo_2023-09-16_11-25-16.webp" width="1200" height="1200" alt="Поршневой компрессор SAAB, номерами отмечены основные узлы" loading="lazy">
+        <ol class="callouts" aria-hidden="true">{callouts}</ol>
       </figure>
     </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="cat-h">
-  <div class="container rows-wrap">
-    <div><h2 id="cat-h">Каталог</h2><p class="note"><a class="link" href="catalog.html">Весь каталог с фильтрами</a></p></div>
-    <ul class="rows">{groups_html()}</ul>
-  </div>
-</section>
-
-<section class="section--l" id="solutions" aria-labelledby="sol-h">
-  <div class="container">
-    <div class="head"><h2 id="sol-h">Оборудование по отраслям</h2><p class="lead">Начните с объекта, а не с типа оборудования.</p></div>
-    <div class="pinned">
-      <div class="pinned__visual framed ticks"><figure class="plate"><img src="assets/img/4sgm.jpg" alt="Скважинный насос SHIMGE 4SGm с кабелем и пультом" data-pinned-img></figure></div>
-      <div class="panels">{panel_html}</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="select" aria-labelledby="sel-h">
-  <div class="container selector">
     <div>
-      <h2 id="sel-h">Подбор насоса по напору и расходу</h2>
-      <form class="fields" data-selector>
-        <div class="field"><label for="s-h">Напор H, м</label><input id="s-h" type="number" min="0" step="1" inputmode="decimal" placeholder="50"></div>
-        <div class="field"><label for="s-q">Расход Q, м³/ч</label><input id="s-q" type="number" min="0" step="0.5" inputmode="decimal" placeholder="5"></div>
-      </form>
-      <p class="result-count" aria-live="polite" data-selector-count>Показаны все {len(MODELS)} моделей с полными ТТХ.</p>
-      <p class="note">Подходят модели, у которых номинальные Q и H не ниже заданных. Точный подбор по кривой делает инженер.</p>
+      <h2 id="anat-h">Из чего состоит компрессор</h2>
+      <p class="lead">Прокручивайте: узлы подсвечиваются по очереди. В рабочей версии здесь будет 3D-модель, которая раскрывается на детали и вращается мышью.</p>
+      <ol class="anat__steps">{steps_txt}</ol>
     </div>
-    <div class="table-wrap"><table class="models" data-models>{TABLE_HEAD}<tbody>{model_rows()}</tbody></table></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pop-h">
+  <div class="container">
+    <div class="head"><h2 id="pop-h">Популярное оборудование SAAB</h2><p class="lead"><a class="link" href="catalog.html">Весь каталог</a></p></div>
+    <ul class="cards cards--4">{popular}</ul>
   </div>
 </section>
 
 <section class="section--l" id="about" aria-labelledby="about-h">
-  <div class="container rows-wrap">
-    <div><h2 id="about-h">О компании SAAB</h2><p class="note">Импорт и продажа оборудования для сельского хозяйства, пищевой промышленности, мебельного производства, строительства и других отраслей.</p></div>
-    <ul class="rows">{rows}</ul>
+  <div class="container about">
+    <div>
+      <h2 id="about-h">SAAB: надёжное оборудование для вашего бизнеса</h2>
+      <p class="lead">Компания SAAB специализируется на импорте и продаже насосного, компрессорного и промышленного оборудования для сельского хозяйства, пищевой промышленности, мебельного производства, строительства и других отраслей.</p>
+      <p class="muted-lead">Мы предлагаем широкий ассортимент современного оборудования, профессиональную консультацию и комплексный подход к каждому клиенту.</p>
+      <p><a class="link" href="about.html">Подробнее о компании</a></p>
+    </div>
+    <div>
+      <dl class="stats">
+        <div class="reveal"><dt>Год основания</dt><dd class="measure">2013</dd></div>
+        <div class="reveal"><dt>Свой бренд компрессоров</dt><dd class="measure">2020</dd></div>
+        <div class="reveal"><dt>Довольных клиентов</dt><dd class="measure"><span data-count="700">700</span>+</dd></div>
+        <div class="reveal"><dt>Категорий оборудования</dt><dd class="measure"><span data-count="16">16</span></dd></div>
+      </dl>
+      <p class="note">Цифры с прежнего сайта; клиент подтверждает перед запуском. Фото склада и команды: от клиента.</p>
+    </div>
   </div>
 </section>
-""" + rfq_section() + foot()
 
-
-def card(m):
-    return f"""<li class="card" data-cat="{m['cat']}" data-q="{m['q']}" data-h="{m['h']}" data-p="{m['p']}">
-  <figure class="plate"><img src="assets/img/{m['img']}" alt="{e(m['full'])}" loading="lazy"></figure>
-  <div class="card__body">
-    <h3><a class="brand-name" href="product.html">{e(m['full'])}</a></h3>
-    <small>{CATNAME[m['cat']]}</small>
-    <dl class="kv"><div><dt>Q, м³/ч</dt><dd>{fmt(m['q'])}</dd></div><div><dt>H, м</dt><dd>{fmt(m['h'])}</dd></div><div><dt>P, кВт</dt><dd>{fmt(m['p'])}</dd></div></dl>
+<section class="section" aria-labelledby="adv-h">
+  <div class="container">
+    <div class="head"><h2 id="adv-h">Почему выбирают SAAB</h2></div>
+    <ul class="advs">{adv_html}</ul>
   </div>
-  <div class="card__actions"><a class="btn btn--sm" href="#rfq">Запрос КП</a><button class="btn btn--sm" type="button" data-add="{m['id']}" data-needs-js aria-label="Добавить {e(m['name'])} в спецификацию">В спецификацию</button></div>
-</li>"""
+</section>
+
+<section class="section" aria-labelledby="ind-h">
+  <div class="container">
+    <div class="head"><h2 id="ind-h">Решения для различных отраслей</h2><p class="lead">Фото реальных объектов заказчиков добавим по материалам клиента.</p></div>
+    <ul class="inds">{ind_html}</ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="vid-h">
+  <div class="container">
+    <h2 id="vid-h" class="visually-hidden">Видео о компании</h2>
+    <figure class="video">
+      <img src="assets/img/old-image009.webp" alt="" loading="lazy">
+      <figcaption>
+        <button class="video__play" type="button" disabled>{icon("play")}<span class="visually-hidden">Смотреть видео</span></button>
+        <b>Видео о компании</b>
+        <span>Склад, демонстрация компрессоров, погрузка. Снимает клиент, ролик встанет сюда с полноэкранным просмотром.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="pick" aria-labelledby="pick-h">
+  <div class="container pick">
+    <div>
+      <h2 id="pick-h">Подберём оборудование под ваши задачи</h2>
+      <p class="lead">Выберите направление: покажем категории и свяжем со специалистом.</p>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Направления">{tabs}</div>
+      {panes}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+  <div class="container">
+    <div class="head"><h2 id="how-h">Как мы работаем</h2></div>
+    <ol class="steps" data-steps>{steps_html}</ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="srv-h">
+  <div class="container service-teaser">
+    <figure class="plate"><img src="assets/img/old-photo_2023-09-27_12-52-44.webp" alt="Фильтры и расходники для компрессоров" loading="lazy"></figure>
+    <div>
+      <h2 id="srv-h">Техническая поддержка и обслуживание</h2>
+      <ul class="checks">
+        <li>{icon("headset")}Консультации по эксплуатации</li>
+        <li>{icon("sliders-horizontal")}Помощь в подборе</li>
+        <li>{icon("shield-check")}Гарантийное обслуживание</li>
+        <li>{icon("wrench")}ТО и ревизия винтовых блоков</li>
+      </ul>
+      <p><a class="btn" href="service.html">Подробнее о сервисе</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="br-h">
+  <div class="container">
+    <div class="head"><h2 id="br-h">Бренды</h2><p class="lead">Только бренды, с которыми работает компания. Полный список и логотипы даст клиент.</p></div>
+    <ul class="brands"><li><img src="assets/img/saab-logo.png" width="692" height="190" alt="SAAB Air Compressor"></li><li><span class="brand-name">SHIMGE</span></li></ul>
+  </div>
+</section>
+""" + lead_section() + contacts_section() + foot()
 
 
 def catalog():
-    def chk(k, n):
-        c = sum(1 for m in MODELS if m["cat"] == k)
-        return f'<label class="check"><input type="checkbox" name="cat" value="{k}"{"" if c else " disabled"}> {n} <span class="measure">{c}</span></label>'
-    sets = "".join(f'<fieldset><legend>{g}</legend>{"".join(chk(k, n) for k, n in cs)}</fieldset>' for _, g, cs in GROUPS)
-    return head("Каталог оборудования | SAAB", "Каталог SAAB: насосы, компрессоры, осушители, фильтры, ресиверы, генераторы, стабилизаторы, штабелеры, рохли, тракторы, газонокосилки, мотопомпы.", "catalog.html") + f"""
+    side = "".join(
+        f'<fieldset><legend>{g}</legend>' + "".join(
+            f'<label class="check"><input type="checkbox" name="cat" value="{k}"{"" if COUNT[k] else " disabled"}> {n} <span class="measure">{COUNT[k]}</span></label>'
+            for k, n, *_ in cs) + "</fieldset>" for _, g, cs in GROUPS)
+    tiles = "".join(cat_tile(k, c, i) for i, (k, c) in enumerate(CATS.items()))
+    return head("Каталог оборудования | SAAB", "Каталог SAAB: компрессоры, осушители, фильтры, ресиверы, насосы, генераторы, стабилизаторы, складская и садовая техника.", "catalog.html") + f"""
 <div class="page-head"><div class="container">
   <ol class="crumbs"><li><a href="index.html">Главная</a></li><li aria-current="page">Каталог</li></ol>
-  <h1>Каталог оборудования SAAB</h1>
-  <p class="lead">{NCATS} категорий. В прототипе {len(MODELS)} насосов с полными ТТХ, остальные категории наполним из данных клиента.</p>
+  <h1>Каталог оборудования</h1>
+  <p class="lead">16 категорий, {len(PRODUCTS)} моделей с характеристиками в прототипе.</p>
 </div></div>
-<div class="container catalog">
+<section class="section--s" aria-labelledby="tiles-h">
+  <div class="container"><h2 id="tiles-h" class="visually-hidden">Категории</h2><ul class="tiles tiles--compact">{tiles}</ul></div>
+</section>
+<div class="container catalog" id="all">
   <form class="filters" data-filters aria-label="Фильтры каталога">
-    <div class="field"><label for="c-s">Поиск по модели</label><input id="c-s" name="s" type="search" placeholder="BLT, 4SGm, WQ"></div>
-    {sets}
-    <div class="field"><label for="c-h">Напор от, м</label><input id="c-h" name="h" type="number" min="0" inputmode="decimal"></div>
-    <div class="field"><label for="c-q">Расход от, м³/ч</label><input id="c-q" name="q" type="number" min="0" step="0.5" inputmode="decimal"></div>
-    <div class="field"><label for="c-p">Мощность до, кВт</label><input id="c-p" name="p" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="c-s">Поиск по товарам</label><input id="c-s" name="s" type="search" placeholder="DFB 30A, SG 2070, BLT"></div>
+    {side}
+    <div class="field"><label for="c-p1">Мощность от, кВт</label><input id="c-p1" type="number" min="0" step="0.5" inputmode="decimal" data-key="p" data-op="min"></div>
+    <div class="field"><label for="c-p2">Мощность до, кВт</label><input id="c-p2" type="number" min="0" step="0.5" inputmode="decimal" data-key="p" data-op="max"></div>
     <button class="btn btn--sm" type="reset">Сбросить фильтры</button>
   </form>
   <div>
     <div class="toolbar">
-      <p aria-live="polite" data-found>Найдено <span class="measure">{len(MODELS)}</span> моделей</p>
-      <div class="seg" role="group" aria-label="Вид каталога" data-needs-js><button type="button" aria-pressed="true" data-view="cards">Плитка</button><button type="button" aria-pressed="false" data-view="table">Таблица</button></div>
+      <p aria-live="polite" data-found>Найдено <span class="measure">{len(PRODUCTS)}</span> товаров</p>
+      <div class="field field--inline"><label for="c-sort">Сортировка</label><select id="c-sort" data-sort><option value="">По категориям</option><option value="name">По названию</option><option value="p-asc">Мощность по возрастанию</option><option value="p-desc">Мощность по убыванию</option></select></div>
+    </div>
+    <h2 class="visually-hidden">Товары</h2>
+    <ul class="cards" data-cards data-page="12">{''.join(card(p) for p in PRODUCTS)}</ul>
+    <p class="more"><button class="btn" type="button" data-more>Показать ещё</button></p>
+    <p class="empty" data-empty hidden>Ничего не найдено. Ослабьте фильтр или <a class="link" href="#lead">отправьте задачу специалисту</a>.</p>
+  </div>
+</div>
+""" + lead_section("Не нашли нужное? Подберём") + foot()
+
+
+def category():
+    k = "screw"
+    c = CATS[k]
+    items = [p for p in PRODUCTS if p["cat"] == k]
+    faq = [("Чем винтовой компрессор лучше поршневого?", "Винтовой рассчитан на непрерывную работу и большой расход воздуха, работает тише и равномернее. Поршневой дешевле и подходит для периодической нагрузки."),
+           ("Как выбрать производительность?", "Сложите расход всех потребителей сжатого воздуха и добавьте запас на утечки и рост. Точный расчёт сделает специалист по списку оборудования."),
+           ("Нужен ли осушитель и ресивер?", "Для покраски, пищевого производства и точной пневматики нужен сухой чистый воздух: осушитель и магистральные фильтры. Ресивер сглаживает пульсации и снижает число пусков."),
+           ("Как часто нужно ТО?", "Периодичность зависит от наработки в моточасах и условий работы. График ТО и ревизию винтового блока проводит сервисная служба.")]
+    faq_html = "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+    return head("Винтовые компрессоры | купить в Ташкенте | SAAB", "Винтовые компрессоры SAAB от 7,5 до 75 кВт, производительность от 1000 до 11000 л/мин, 10 и 15 бар. Подбор, поставка, сервис в Узбекистане.", "catalog.html") + f"""
+<div class="page-head"><div class="container">
+  <ol class="crumbs"><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог</a></li><li aria-current="page">{c['name']}</li></ol>
+  <div class="cat-banner">
+    <div>
+      <h1>{c['name']}</h1>
+      <p class="lead">Серии DFB, OPV и DAV для непрерывной подачи сжатого воздуха на производстве: мощность от 7,5 до 75 кВт, давление 10 или 15 бар.</p>
+      <p class="note">Страница-шаблон: так же будут устроены все 16 категорий.</p>
+    </div>
+    <figure class="plate"><img src="assets/img/{c['img']}" width="494" height="436" alt="Винтовой компрессор SAAB в шумозащитном корпусе" fetchpriority="high"></figure>
+  </div>
+</div></div>
+<div class="container catalog">
+  <form class="filters" data-filters aria-label="Фильтры категории">
+    <input type="hidden" name="cat" value="{k}">
+    <div class="field"><label for="k-s">Поиск по модели</label><input id="k-s" name="s" type="search" placeholder="DFB, OPV, DAV"></div>
+    <div class="field"><label for="k-p1">Мощность от, кВт</label><input id="k-p1" type="number" min="0" step="0.5" inputmode="decimal" data-key="p" data-op="min"></div>
+    <div class="field"><label for="k-p2">Мощность до, кВт</label><input id="k-p2" type="number" min="0" step="0.5" inputmode="decimal" data-key="p" data-op="max"></div>
+    <div class="field"><label for="k-f">Производительность от, л/мин</label><input id="k-f" type="number" min="0" step="100" inputmode="numeric" data-key="flow" data-op="min"></div>
+    <div class="field"><label for="k-b">Давление</label><select id="k-b" data-key="bar" data-op="eq"><option value="">Любое</option><option value="10">10 бар</option><option value="15">15 бар</option></select></div>
+    <button class="btn btn--sm" type="reset">Сбросить</button>
+  </form>
+  <div>
+    <div class="toolbar">
+      <p aria-live="polite" data-found>Найдено <span class="measure">{len(items)}</span> товаров</p>
+      <div class="field field--inline"><label for="k-sort">Сортировка</label><select id="k-sort" data-sort><option value="">По серии</option><option value="p-asc">Мощность по возрастанию</option><option value="p-desc">Мощность по убыванию</option></select></div>
     </div>
     <h2 class="visually-hidden">Модели</h2>
-    <ul class="cards" data-cards>{''.join(card(m) for m in MODELS)}</ul>
-    <div class="table-wrap" data-table hidden><table class="models" data-models>{TABLE_HEAD}<tbody>{model_rows()}</tbody></table></div>
-    <p class="empty" data-empty hidden>Нет моделей с такими параметрами. Ослабьте фильтр или <a class="link" href="#rfq">отправьте задачу инженеру</a>.</p>
+    <ul class="cards" data-cards data-page="9">{''.join(card(p) for p in items)}</ul>
+    <p class="more"><button class="btn" type="button" data-more>Показать ещё</button></p>
+    <p class="empty" data-empty hidden>Нет моделей с такими параметрами. <a class="link" href="#lead">Подберём под задачу</a>.</p>
   </div>
 </div>
-""" + rfq_section("Не нашли модель? Подберём") + foot()
-
-
-def product():
-    m = MODELS[0]
-    curve = [(8, 128), (12, 120), (16, 110), (20, 96), (22, 84)]
-    W, H, L, B, T, R = 560, 320, 48, 40, 16, 16
-    qx = lambda q: L + q / 25 * (W - L - R)
-    hy = lambda h: T + (1 - h / 140) * (H - T - B)
-    pts = " ".join(f"{qx(q):.1f},{hy(h):.1f}" for q, h in curve)
-    grid = "".join(f'<line class="grid" x1="{L}" x2="{W-R}" y1="{hy(v):.1f}" y2="{hy(v):.1f}"/><text x="{L-8}" y="{hy(v)+4:.1f}" text-anchor="end">{v}</text>' for v in (0, 35, 70, 105, 140))
-    xt = "".join(f'<text x="{qx(v):.1f}" y="{H-B+20}" text-anchor="middle">{v}</text>' for v in (0, 5, 10, 15, 20, 25))
-    dots = "".join(f'<circle class="{"nominal" if q == 16 else "pt"}" cx="{qx(q):.1f}" cy="{hy(h):.1f}" r="{5 if q == 16 else 3.5}"/>' for q, h in curve)
-    chart = f"""<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-labelledby="qh-t qh-d">
-<title id="qh-t">Кривая Q-H насоса BLT 16-8</title><desc id="qh-d">Напор падает со 128 м при 8 м³/ч до 84 м при 22 м³/ч; номинальная точка 110 м при 16 м³/ч.</desc>
-{grid}{xt}<line class="axis" x1="{L}" x2="{W-R}" y1="{H-B}" y2="{H-B}"/>
-<polyline class="curve" points="{pts}"/>{dots}
-<text class="lbl" x="{L}" y="{T-2}">H, м</text><text class="lbl" x="{W-R}" y="{H-4}" text-anchor="end">Q, м³/ч</text>
-<text x="{qx(16)+10:.1f}" y="{hy(110)-10:.1f}">16 / 110</text>
-</svg>"""
-    specs = [
-        ("Номинальная подача Q", "16 м³/ч"), ("Номинальный напор H", "110 м"), ("Мощность двигателя P2", "11 кВт"),
-        ("Электропитание", "380 В, 3 фазы, 50 Гц"), ("Максимальное рабочее давление", "25 бар"),
-        ("Температура жидкости", "от −15 до +120 °C"), ("Присоединение", "DN50"), ("Степень защиты", "IP55"),
-        ("Класс энергоэффективности", "IE3", True), ("Материал проточной части", "Нержавеющая сталь AISI 304", True),
-    ]
-    rows = "".join(f'<tr><th scope="row">{s[0]}</th><td{" class=\"text\"" if len(s) > 2 else ""}>{s[1]}</td></tr>' for s in specs)
-    related = "".join(card(x) for x in MODELS[1:4])
-    return head("SHIMGE BLT 16-8 | вертикальный насос | SAAB", "SHIMGE BLT 16-8: Q 16 м³/ч, H 110 м, 11 кВт, AISI 304. Характеристики, кривая Q-H, запрос КП в SAAB.", "catalog.html") + f"""
-<div class="container">
-  <ol class="crumbs" style="margin-top: var(--space-xl)"><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="catalog.html?cat=vertical">Вертикальный насос</a></li><li aria-current="page">BLT 16-8</li></ol>
-  <div class="product">
-    <div class="framed ticks"><figure class="plate"><img src="assets/img/blt16.webp" width="400" height="225" alt="Вертикальный многоступенчатый насос SHIMGE BLT 16-8"></figure></div>
-    <div>
-      <h1>SHIMGE BLT 16-8</h1>
-      <p class="lead">Вертикальный многоступенчатый насос из AISI 304 для повышения давления, водоподготовки и промышленности.</p>
-      <ul class="keys">
-        <li>Проточная часть из нержавеющей стали AISI 304</li>
-        <li>Двигатель класса IE3, 380 В</li>
-        <li>Рабочее давление до 25 бар</li>
-      </ul>
-      <div class="actions"><a class="btn btn--primary" href="#rfq">Запросить КП</a><button class="btn" type="button" data-add="{m['id']}" data-needs-js>В спецификацию</button></div>
-      <p class="note">Цена по запросу.</p>
-    </div>
-  </div>
-</div>
-
-<section class="section" aria-labelledby="fig-h">
-  <div class="container">
-    <h2 id="fig-h" class="visually-hidden">Рабочая точка</h2>
-    <div class="figs">
-      <div><b>110<span class="unit"> м</span></b><span>Напор в номинальной точке</span></div>
-      <div><b>16<span class="unit"> м³/ч</span></b><span>Подача в номинальной точке</span></div>
-      <div><b>11<span class="unit"> кВт</span></b><span>Мощность двигателя</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="spec-h">
-  <div class="container">
-    <div class="head"><h2 id="spec-h">Характеристики</h2><p class="lead">Из паспорта модели; точку на кривой подтвердит инженер.</p></div>
-    <div class="spec-grid"><table class="spec"><tbody>{rows}</tbody></table><figure style="margin:0">{chart}</figure></div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="doc-h">
-  <div class="container">
-    <div class="head"><h2 id="doc-h">Документы</h2><p class="lead">Файлы предоставит клиент перед запуском.</p></div>
-    <ul class="docs">
-      <li><span>Технический паспорт серии BLT</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li>
-      <li><span>Сертификат соответствия</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li>
+<section class="section" aria-labelledby="pros-h">
+  <div class="container rows-wrap">
+    <div><h2 id="pros-h">Преимущества винтовых компрессоров</h2></div>
+    <ul class="rows">
+      <li><h3>Непрерывная работа</h3><p>Рассчитаны на долгую нагрузку без перерывов, в отличие от поршневых.</p></li>
+      <li><h3>Ровный поток воздуха</h3><p>Нет пульсаций, давление в сети стабильнее.</p></li>
+      <li><h3>Тише и компактнее</h3><p>Агрегат в шумозащитном корпусе можно ставить ближе к цеху.</p></li>
     </ul>
   </div>
 </section>
-
-<section class="section" aria-labelledby="rel-h">
-  <div class="container">
-    <div class="head"><h2 id="rel-h">С этим смотрят</h2><p class="lead">Та же серия и скважинные насосы.</p></div>
-    <ul class="related">{related}</ul>
+<section class="section" aria-labelledby="use-h">
+  <div class="container rows-wrap">
+    <div><h2 id="use-h">Где применяются</h2></div>
+    <ul class="rows">
+      <li><h3>Производство</h3><p>Пневмоинструмент, линии упаковки и розлива, станки.</p></li>
+      <li><h3>Мебельные и покрасочные цеха</h3><p>Вместе с осушителем и фильтрами дают чистый сухой воздух.</p></li>
+      <li><h3>Автосервисы и шиномонтаж</h3><p>Где работает несколько постов одновременно.</p></li>
+    </ul>
   </div>
 </section>
-""" + rfq_section("Запросить КП на BLT 16-8") + foot()
-
-
-def services():
-    items = [
-        ("Подбор и консультация", "Пришлите опросный лист, схему или параметры: подберём оборудование и пришлём КП."),
-        ("Комплексная поставка", "Оборудование из разных категорий для одного объекта в одной заявке и одном договоре."),
-        ("Доставка", "Во все области через BTS, Fargo, Express или грузовым транспортом до объекта; груз страхуется в пути."),
-        ("Самовывоз", f"Со склада: {ADDRESS}. При наличии модели отгрузка в день обращения."),
-        ("Пусконаладка", "Консультации инженеров при монтаже и первом запуске."),
-        ("Гарантия и запчасти", "Гарантийное обслуживание и замена, оригинальные запчасти на складе в Ташкенте."),
-        ("Документы и оплата", 'Договор с юрлицами и частными клиентами. Безналичный расчёт или карта, ЭСФ через Didox и Soliq с НДС <span class="measure">12 %</span>.'),
-    ]
-    rows = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in items)
-    return head("Услуги | SAAB", "Подбор оборудования, комплексная поставка, доставка по Узбекистану, сервис и запчасти.", "services.html") + f"""
-<div class="page-head"><div class="container">
-  <ol class="crumbs"><li><a href="index.html">Главная</a></li><li aria-current="page">Услуги</li></ol>
-  <h1>Подбор, поставка и сервис</h1>
-  <p class="lead">Профессиональная консультация и комплексный подход к каждому клиенту.</p>
-</div></div>
-<section class="section--s" aria-labelledby="svc-h">
-  <div class="container rows-wrap"><div><h2 id="svc-h">Что мы делаем</h2></div><ul class="rows">{rows}</ul></div>
+<section class="section" aria-labelledby="faq-h">
+  <div class="container rows-wrap"><div><h2 id="faq-h">Частые вопросы</h2></div><div>{faq_html}</div></div>
 </section>
-""" + rfq_section("Заявка на услугу") + foot()
+""" + lead_section("Консультация по подбору компрессора") + foot()
 
 
-for name, fn in [("index.html", index), ("catalog.html", catalog), ("product.html", product), ("services.html", services)]:
+def product():
+    p = BYID["screw-4"]
+    related = "".join(card(BYID[i]) for i in ("screw-3", "screw-5", "dryer-3", "receiver-1000"))
+    spec_rows = [("Модель", "DFB 30A"), ("Тип", "винтовой"), ("Мощность двигателя", "22 кВт"), ("Мощность, л. с.", "30"),
+                 ("Производительность", "3000 л/мин"), ("Рабочее давление", "10 бар"), ("Электропитание", TBD), ("Габариты и масса", TBD), ("Уровень шума", TBD)]
+    rows = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in spec_rows)
+    kv = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["specs"])
+    return head("Винтовой компрессор SAAB DFB 30A, 22 кВт | SAAB", "Винтовой компрессор SAAB DFB 30A: 22 кВт, 3000 л/мин, 10 бар. Характеристики, документы, запрос коммерческого предложения.", "catalog.html") + f"""
+<div class="container">
+  <ol class="crumbs" style="margin-top: var(--space-xl)"><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="category.html">Винтовые компрессоры</a></li><li aria-current="page">DFB 30A</li></ol>
+  <div class="product">
+    <div>
+      <button class="gallery__main" type="button" data-zoom-src="assets/img/{p['img']}" aria-label="Увеличить фото">
+        <figure class="plate"><img src="assets/img/{p['img']}" width="494" height="436" alt="Винтовой компрессор SAAB DFB 30A" fetchpriority="high"></figure>
+        <span class="gallery__zoom">{icon("zoom-in")}</span>
+      </button>
+      <p class="note">Галерея и просмотр 360° появятся, когда клиент пришлёт фото модели с разных сторон.</p>
+    </div>
+    <div>
+      <h1>Винтовой компрессор <span class="brand-name">SAAB</span> DFB 30A</h1>
+      <p class="lead">Для цехов и производственных линий с постоянным расходом сжатого воздуха.</p>
+      <dl class="kv kv--big">{kv}</dl>
+      <p class="price price--big">Цена по запросу</p>
+      <p class="note">Наличие: {TBD}</p>
+      <div class="actions"><a class="btn btn--primary" href="#lead">Запросить предложение</a><button class="btn" type="button" data-add="{p['id']}">Добавить в заявку</button></div>
+    </div>
+  </div>
+</div>
+<section class="section" aria-labelledby="spec-h">
+  <div class="container spec-grid">
+    <div><h2 id="spec-h">Характеристики</h2><p class="note">С прежнего сайта; остальное из паспорта модели.</p></div>
+    <table class="spec"><tbody>{rows}</tbody></table>
+  </div>
+</section>
+<section class="section" aria-labelledby="desc-h">
+  <div class="container rows-wrap">
+    <div><h2 id="desc-h">Описание и применение</h2></div>
+    <ul class="rows">
+      <li><h3>Описание</h3><p>Полное описание модели клиент даст по паспорту производителя {TBD}</p></li>
+      <li><h3>Где применяется</h3><p>Производственные цеха, линии упаковки, мебельные и покрасочные участки, автосервисы с несколькими постами.</p></li>
+      <li><h3>С чем ставят</h3><p>Осушитель, магистральные фильтры и ресивер на 500 или 1000 л.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="doc-h">
+  <div class="container">
+    <div class="head"><h2 id="doc-h">Документация</h2><p class="lead">Файлы предоставит клиент.</p></div>
+    <ul class="docs"><li><span>Паспорт серии DFB</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li><li><span>Схема подключения</span><span class="measure muted">PDF</span><a class="link" href="#">Скачать</a></li></ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="rel-h">
+  <div class="container">
+    <div class="head"><h2 id="rel-h">Похожие товары и комплектация</h2></div>
+    <ul class="cards cards--4">{related}</ul>
+  </div>
+</section>
+""" + lead_section("Запросить предложение на DFB 30A") + foot()
+
+
+def about():
+    dirs = "".join(f"<li><h3>{g}</h3><p>{', '.join(n for _, n, *_ in cs)}.</p></li>" for _, g, cs in GROUPS)
+    return head("О компании SAAB | ООО «Аква Стрим»", "SAAB: импорт и продажа насосного, компрессорного и промышленного оборудования в Узбекистане с 2013 года. Собственный бренд компрессоров с 2020 года.", "about.html") + f"""
+<div class="page-head"><div class="container">
+  <ol class="crumbs"><li><a href="index.html">Главная</a></li><li aria-current="page">О компании</li></ol>
+  <h1>О компании SAAB</h1>
+  <p class="lead">Импорт и продажа насосного, компрессорного и промышленного оборудования для сельского хозяйства, пищевой промышленности, мебельного производства, строительства и других отраслей.</p>
+</div></div>
+<section class="section--s" aria-labelledby="hist-h">
+  <div class="container rows-wrap">
+    <div><h2 id="hist-h">История</h2></div>
+    <ol class="timeline">
+      <li><span class="measure">2013</span><h3>Основание компании</h3><p>Поставки воздушных компрессоров, насосного оборудования, водяных фильтров, генераторов и сварочного оборудования.</p></li>
+      <li><span class="measure">2020</span><h3>Собственный бренд компрессоров</h3><p>Поршневые, винтовые и малошумные безмасляные компрессоры под брендом SAAB, контроль качества на производстве.</p></li>
+      <li><span class="measure">2026</span><h3>Комплексный поставщик</h3><p>16 категорий: компрессоры и подготовка воздуха, насосы, электроснабжение, складская, садовая и строительная техника.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section" aria-labelledby="dir-h">
+  <div class="container rows-wrap"><div><h2 id="dir-h">Направления и ассортимент</h2><p class="note"><a class="link" href="catalog.html">Перейти в каталог</a></p></div><ul class="rows">{dirs}</ul></div>
+</section>
+<section class="section" aria-labelledby="ph-h">
+  <div class="container">
+    <div class="head"><h2 id="ph-h">Склад и команда</h2><p class="lead">Реальные фото склада, оборудования и сотрудников: от клиента.</p></div>
+    <ul class="gallery3">
+      <li>{img_or_ph(None, "Склад в Ташкенте")}</li><li>{img_or_ph(None, "Команда SAAB")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-45.webp", "Фильтры и расходники на складе")}</li>
+    </ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="geo-h">
+  <div class="container rows-wrap"><div><h2 id="geo-h">География работы</h2></div><ul class="rows"><li><h3>Узбекистан</h3><p>Склад в Ташкенте, доставка в регионы. Список областей и сроки {TBD}</p></li></ul></div>
+</section>
+""" + lead_section("Свяжитесь с нами") + contacts_section() + foot()
+
+
+def service():
+    why = ["Бесперебойная работа компрессорного оборудования", "Максимальная эффективность работы", "Ниже эксплуатационные затраты", "Дольше срок службы"]
+    risks = ["Поломка компрессора и остановка производства", "Внеплановый аварийный ремонт", "Непредсказуемые сроки и стоимость работ", "Короче срок службы, выше расход электроэнергии"]
+    kinds = [("headset", "Консультации", "По подбору, монтажу и эксплуатации оборудования."),
+             ("sliders-horizontal", "Помощь в подборе", "Расчёт расхода, давления и комплектации линии сжатого воздуха."),
+             ("shield-check", "Гарантийное обслуживание", "Ремонт и замена по гарантии."),
+             ("wrench", "ТО и ревизия винтовых блоков", "Блок изнашивается от наработки, качества масла и фильтров, перегрузок и температуры. Ревизия возвращает производительность."),
+             ("package", "Расходники и запчасти", "Воздушные, масляные и сепараторные фильтры, масла, ремни.")]
+    kinds_html = "".join(f'<li class="adv reveal" style="--i:{i % 3}">{icon(ic)}<h3>{t}</h3><p>{d}</p></li>' for i, (ic, t, d) in enumerate(kinds))
+    return head("Сервис компрессоров | SAAB", "Сервис и ТО компрессоров SAAB: консультации, подбор, гарантийное обслуживание, ревизия винтовых блоков, расходники. Доставка и оплата.", "service.html") + f"""
+<div class="page-head"><div class="container">
+  <ol class="crumbs"><li><a href="index.html">Главная</a></li><li aria-current="page">Сервис</li></ol>
+  <h1>Сервис и техническая поддержка</h1>
+  <p class="lead">Регулярное обслуживание держит компрессор в работе и снижает затраты на эксплуатацию.</p>
+</div></div>
+<section class="section--s" aria-labelledby="why-h">
+  <div class="container twocol">
+    <div><h2 id="why-h">Зачем нужен сервис</h2><ul class="checks">{''.join(f'<li>{icon("shield-check")}{t}</li>' for t in why)}</ul></div>
+    <div><h2>Без сервиса</h2><ul class="checks checks--warn">{''.join(f'<li>{icon("wrench")}{t}</li>' for t in risks)}</ul></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="kinds-h">
+  <div class="container"><div class="head"><h2 id="kinds-h">Виды услуг</h2><p class="lead">Перечень подтверждает клиент: только фактически оказываемые услуги.</p></div><ul class="advs">{kinds_html}</ul></div>
+</section>
+<section class="section" aria-labelledby="proc-h">
+  <div class="container"><div class="head"><h2 id="proc-h">Как обратиться</h2></div>
+    <ol class="steps" data-steps>
+      <li>{icon("phone")}<h3><span class="step__n measure">01</span> Звонок или заявка</h3><p>Модель, наработка и что случилось.</p></li>
+      <li>{icon("search")}<h3><span class="step__n measure">02</span> Диагностика</h3><p>Специалист оценивает состояние оборудования.</p></li>
+      <li>{icon("file-check")}<h3><span class="step__n measure">03</span> Смета</h3><p>Работы, запчасти и сроки.</p></li>
+      <li>{icon("wrench")}<h3><span class="step__n measure">04</span> Работы</h3><p>ТО, ремонт или ревизия.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section" aria-labelledby="sp-h">
+  <div class="container"><div class="head"><h2 id="sp-h">Специалисты</h2><p class="lead">Фото сервисной команды и работ: от клиента.</p></div>
+    <ul class="gallery3"><li>{img_or_ph(None, "Сервисный инженер")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-46.webp", "Сепараторный фильтр для винтового компрессора")}</li><li>{img_or_ph("old-image010.webp", "Запчасти компрессорных головок")}</li></ul>
+  </div>
+</section>
+<section class="section" id="delivery" aria-labelledby="del-h">
+  <div class="container rows-wrap">
+    <div><h2 id="del-h">Доставка и оплата</h2><p class="note">Условия с shimge-uzbekistan.uz, клиент подтверждает для SAAB.</p></div>
+    <ul class="rows">
+      <li><h3>Самовывоз</h3><p>Со склада: {CONTACT['address']}.</p></li>
+      <li><h3>Доставка</h3><p>Во все области через BTS, Fargo, Express или грузовым транспортом до объекта.</p></li>
+      <li><h3>Оплата</h3><p>Безналичный расчёт или карта. ЭСФ через Didox и Soliq с НДС <span class="measure">12 %</span>.</p></li>
+    </ul>
+  </div>
+</section>
+""" + lead_section("Заявка на сервис", "Опишите оборудование и проблему, перезвоним и согласуем выезд.") + foot()
+
+
+for name, fn in [("index.html", index), ("catalog.html", catalog), ("category.html", category), ("product.html", product), ("about.html", about), ("service.html", service)]:
     open(name, "w").write(fn())
     print("wrote", name)
