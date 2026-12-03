@@ -205,6 +205,13 @@ def mini_card(p):
 
 
 # (key, title, desc, x%, y%) — точки на последнем кадре видео разборки
+# hero slides: (label, poster, video)
+HERO = [
+    ("Компрессорное оборудование", "hero-factory.webp", None),
+    ("Насосное оборудование", "hero-2.webp", "hero-2.mp4"),
+    ("Генераторы и стабилизаторы", "hero-3.webp", "hero-3.mp4"),
+]
+
 PARTS3D = [
     ("airend", "Компрессорный блок", "Сердце компрессора: два винтовых ротора вращаются навстречу друг другу и сжимают воздух.", 28, 46),
     ("motor", "Электродвигатель", "Вращает винтовой блок. Ребристый корпус охлаждается потоком воздуха.", 55, 47),
@@ -221,13 +228,15 @@ def index():
     adv = [("shield-check", "Надёжность оборудования"), ("settings", "Профессиональный сервис"), ("headset", "Поддержка клиентов"),
            ("handshake", "Индивидуальные решения"), ("award", "Опыт и экспертиза")]
     adv_html = "".join(f'<li class="reveal" style="--i:{i}">{icon(ic)}<span>{t}</span></li>' for i, (ic, t) in enumerate(adv))
-    inds = [("Промышленность", "ind-refinery.webp"), ("Строительство", None), ("Сельское хозяйство", "cat-tractor.webp"), ("Производство", "old-image016.webp")]
+    inds = [("Промышленность", "ind-refinery.webp"), ("Строительство", "ind-construction.webp"), ("Сельское хозяйство", "cat-tractor.webp"), ("Производство", "ind-production.webp")]
     ind_html = "".join(f'<li class="reveal" style="--i:{i}">{img_or_ph(img, t, "plate")}<span>{t}</span></li>' for i, (t, img) in enumerate(inds))
     spheres = "".join(f"<option>{t}</option>" for t in ("Промышленность", "Строительство", "Сельское хозяйство", "Пищевое производство", "Мебельное производство", "Склад и логистика", "Водоснабжение"))
     steps = ["Заявка и консультация", "Подбор решения и расчёт стоимости", "Доставка и установка", "Техническая поддержка"]
     steps_html = "".join(f'<li><h3><span class="step__n measure">{i + 1}</span>{t}</h3></li>' for i, t in enumerate(steps))
     labels = "".join(f'<button class="xv__spot" type="button" data-part="{k}" data-title="{e(t)}" data-desc="{e(d)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><span>{t}</span></button>' for k, t, d, x, y in PARTS3D)
     first = PARTS3D[0]
+    slides = "".join(f'<div class="hero3__slide{" is-on" if i == 0 else ""}"><img src="assets/img/{img}" width="1280" height="720" alt=""{' fetchpriority="high"' if i == 0 else ' loading="lazy"'}>{f'<video muted playsinline preload="none" data-src="assets/video/{vid}"></video>' if vid else ""}</div>' for i, (_, img, vid) in enumerate(HERO))
+    dots = "".join(f'<button type="button" class="hero3__dot" data-slide="{i}" aria-label="Слайд {i + 1}: {t}" aria-pressed="{str(i == 0).lower()}"></button>' for i, (t, _, _) in enumerate(HERO))
     return head("SAAB | компрессоры, насосы и промышленное оборудование в Ташкенте", "SAAB: винтовые и поршневые компрессоры, осушители, фильтры, ресиверы, насосы, генераторы, стабилизаторы, складская и садовая техника. Подбор, поставка, сервис.", "index.html") + f"""
 <section class="dark hero3" aria-labelledby="hero-h">
   <div class="container hero3__grid">
@@ -237,8 +246,12 @@ def index():
       <div class="actions"><a class="btn btn--primary" href="catalog.html">Перейти в каталог {icon("arrow-right")}</a><a class="btn btn--ghost" href="#lead">Получить консультацию</a></div>
     </div>
   </div>
-  <img class="hero3__bg" src="assets/img/hero-factory.webp" width="1920" height="880" alt="" fetchpriority="high">
-  <p class="container hero3__note">Концепт-изображение: на его месте встанет видео или фото производства от клиента.</p>
+  <div class="hero3__slides" data-slides aria-hidden="true">{slides}</div>
+  <div class="container hero3__foot">
+    <div class="hero3__dots" role="group" aria-label="Слайды">{dots}</div>
+    <p class="hero3__label" data-slide-label aria-live="polite">{HERO[0][0]}</p>
+  </div>
+  <p class="container hero3__note">Концепт-видео сгенерированы по макету; заменим на съёмку производства и склада клиента.</p>
 </section>
 
 <section class="section--s" id="categories" aria-labelledby="cat-h">
@@ -279,7 +292,7 @@ def index():
 
 <section class="section--s about2" id="about" aria-labelledby="about-h">
   <div class="about2__grid">
-    <figure class="plate about2__img"><img src="assets/img/old-image010.webp" alt="Компрессорные головки SAAB на складе" loading="lazy"></figure>
+    <figure class="plate about2__img"><img src="assets/img/about-warehouse.webp" alt="Концепт-изображение: склад с компрессорами и ресиверами" loading="lazy"></figure>
     <div class="about2__text">
       <h2 id="about-h">О компании SAAB</h2>
       <p>Мы надёжный поставщик промышленного оборудования в Узбекистане. Предлагаем современные решения для промышленных предприятий, обеспечивая высокое качество, профессиональный сервис и техническую поддержку.</p>
@@ -585,7 +598,7 @@ def service():
 </section>
 <section class="section" aria-labelledby="sp-h">
   <div class="container"><div class="head"><h2 id="sp-h">Специалисты</h2><p class="lead">Фото сервисной команды и работ: от клиента.</p></div>
-    <ul class="gallery3"><li>{img_or_ph(None, "Сервисный инженер")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-46.webp", "Сепараторный фильтр для винтового компрессора")}</li><li>{img_or_ph("old-image010.webp", "Запчасти компрессорных головок")}</li></ul>
+    <ul class="gallery3"><li>{img_or_ph("service-engineer.webp", "Сервисный инженер обслуживает винтовой компрессор (концепт-изображение)")}</li><li>{img_or_ph("old-photo_2023-09-27_12-52-46.webp", "Сепараторный фильтр для винтового компрессора")}</li><li>{img_or_ph("old-image010.webp", "Запчасти компрессорных головок")}</li></ul>
   </div>
 </section>
 <section class="section" id="delivery" aria-labelledby="del-h">

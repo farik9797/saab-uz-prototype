@@ -39,6 +39,29 @@
     }, { passive: true });
   }
 
+  // hero slider: crossfade backgrounds, the shown slide's video loads and plays; no autoplay or video under reduced motion
+  const slides = $$('.hero3__slide'), dots = $$('.hero3__dot'), slideLabel = $('[data-slide-label]');
+  if (slides.length) {
+    let cur = 0, timer = 0;
+    const go = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((sl, i) => {
+        sl.classList.toggle('is-on', i === cur);
+        const v = $('video', sl);
+        if (!v) return;
+        if (i !== cur || still) { v.pause(); return; }
+        v.currentTime = 0;
+        if (!v.src) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === cur)));
+      slideLabel.textContent = dots[cur].getAttribute('aria-label').replace(/^Слайд \d+: /, '');
+      if (!still) { clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 7000); }
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    go(0);
+  }
+
   // exploded view: scroll scrubs the video from assembled to disassembled, then part hotspots appear
   const xv = $('[data-xv]');
   if (xv) {
