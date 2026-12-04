@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-03T17:18:12.711Z",
         "reason": "Claude measured live about.html: h1 49px, h2 28px (1.73x), h3 22px (1.30x), body 16px (1.36x); steps exceed 1.25x"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-04T05:36:30.494Z",
+        "reason": "User explicitly requested the brand strip as a looping marquee (04.12); pauses on hover/focus, static wrapped list under prefers-reduced-motion"
       }
     ]
   }
