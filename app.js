@@ -175,6 +175,15 @@
     modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.close(); }); // click on the backdrop
   }
 
+  // floating contact button: opens phone / Telegram / WhatsApp; Esc or a click outside closes it
+  const fab = $('[data-fab]'), fabBtn = $('[data-fab-btn]');
+  if (fab) {
+    const setFab = (open) => { fab.classList.toggle('is-open', open); fabBtn.setAttribute('aria-expanded', String(open)); };
+    fabBtn.addEventListener('click', () => setFab(!fab.classList.contains('is-open')));
+    document.addEventListener('click', (ev) => { if (!fab.contains(ev.target)) setFab(false); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && fab.classList.contains('is-open')) { setFab(false); fabBtn.focus(); } });
+  }
+
   // forms that post nowhere yet
   $$('form[data-endpoint]').forEach((form) => {
     const help = $('.form__help', form);

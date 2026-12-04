@@ -402,6 +402,23 @@
 @media (max-width: 60rem) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); } .footer__grid > div:first-child { grid-column: 1 / -1; } }
 
 /* ---------- sticky request bar ---------- */
+.fab { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-sticky); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); transition: transform var(--dur-short) var(--ease-out); }
+html:has(.specbar.is-on) .fab { transform: translateY(-64px); }
+.fab__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-sm); }
+.fab__item, .fab__btn { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 8px 24px -8px var(--color-shadow); cursor: pointer; }
+.fab__item { background: var(--color-white); color: var(--color-btn); transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); transition-delay: calc(var(--i) * 40ms); }
+.fab__item:hover { background: var(--color-btn); color: var(--color-white); }
+.fab__item .ico { width: 22px; height: 22px; }
+.fab__btn { border: 0; padding: 0; width: 60px; height: 60px; background: var(--color-btn); color: var(--color-white); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.fab__btn:hover { background: var(--color-btn-hover); }
+.fab__btn:active { transform: scale(0.96); }
+.fab__btn .ico { width: 26px; height: 26px; }
+.fab__item:focus-visible, .fab__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.fab__close { display: none; }
+.js .fab:not(.is-open) .fab__item { opacity: 0; transform: translateY(12px) scale(0.8); pointer-events: none; visibility: hidden; }
+.fab.is-open .fab__open { display: none; }
+.fab.is-open .fab__close { display: block; }
+@media (max-width: 60rem) { .fab { right: var(--space-md); bottom: var(--space-md); } }
 .specbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); background: var(--color-paper-2); box-shadow: 0 -8px 24px -12px var(--color-shadow); border-top: 2px solid var(--color-accent); transform: translateY(100%); transition: transform var(--dur-short) var(--ease-out); }
 .specbar.is-on { transform: none; }
 .specbar__in { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }

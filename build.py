@@ -182,6 +182,14 @@ def foot():
   </div>
 </div>
 <dialog class="zoom" data-zoom><form method="dialog"><button class="btn btn--sm" type="submit">Закрыть</button></form></dialog>
+<div class="fab" data-fab>
+  <ul class="fab__list" id="fab-list">
+    <li style="--i:2"><a class="fab__item" href="tel:{CONTACT['phones'][0][1]}" aria-label="Позвонить: {CONTACT['phones'][0][0]}">{icon("phone")}</a></li>
+    <li style="--i:1"><a class="fab__item" href="{CONTACT['telegram'][1]}" target="_blank" rel="noopener" aria-label="Написать в Telegram">{icon("telegram")}</a></li>
+    <li style="--i:0"><a class="fab__item" href="{CONTACT['whatsapp']}" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">{icon("whatsapp")}</a></li>
+  </ul>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="fab-list" aria-label="Связаться с нами" data-fab-btn>{icon("message-circle", "ico fab__open")}{icon("x", "ico fab__close")}</button>
+</div>
 <dialog class="modal" data-modal aria-labelledby="m-h"><div class="modal__in">
   <div class="modal__head">
     <h2 id="m-h" data-modal-title>Заявка</h2>
