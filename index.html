@@ -378,20 +378,34 @@
 </section>
 
 <section class="section--s" id="pick" aria-labelledby="pick-h">
-  <div class="container">
-    <form class="pick2" data-pick>
+  <div class="container solve">
+    <form class="solve__pick" data-pick>
       <h2 id="pick-h" class="h-sm">Подберите решение</h2>
+      <p class="solve__sub">Выберите тип оборудования и сферу, и мы покажем подходящие модели в каталоге.</p>
       <div class="field"><label for="p-type">Тип оборудования</label><select id="p-type" name="cat" required><option value="">Выберите тип</option><optgroup label="Компрессорное оборудование"><option value="screw">Винтовые компрессоры</option><option value="piston">Поршневые компрессоры</option><option value="dryer">Осушители</option><option value="filter">Магистральные фильтры</option><option value="receiver">Ресиверы</option></optgroup><optgroup label="Насосное оборудование"><option value="centrifugal">Центробежные насосы</option><option value="borehole">Скважинные насосы</option><option value="submersible">Погружные насосы</option><option value="vertical">Вертикальные насосы</option></optgroup><optgroup label="Электроснабжение"><option value="generator">Генераторы</option><option value="stabilizer">Стабилизаторы</option></optgroup><optgroup label="Складская техника"><option value="stacker">Штабелеры</option><option value="pallet">Рохли</option></optgroup><optgroup label="Садовая и строительная техника"><option value="tractor">Дизельные тракторы</option><option value="mower">Газонокосилки</option><option value="motopump">Мотопомпы</option></optgroup></select></div>
       <div class="field"><label for="p-area">Сфера применения</label><select id="p-area" name="area"><option value="">Выберите сферу</option><option>Промышленность</option><option>Строительство</option><option>Сельское хозяйство</option><option>Пищевое производство</option><option>Мебельное производство</option><option>Склад и логистика</option><option>Водоснабжение</option></select></div>
-      <button class="btn btn--primary" type="submit">Подобрать</button>
+      <button class="btn btn--primary" type="submit">Показать модели <svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</button>
+      <p class="solve__alt">Не знаете, что нужно? <a class="link" href="#lead" data-title="Подбор оборудования">Опишите задачу</a></p>
     </form>
-  </div>
-</section>
-
-<section class="section--s" aria-labelledby="how-h">
-  <div class="container how2">
-    <h2 id="how-h" class="h-sm">Как мы работаем</h2>
-    <ol class="steps2" data-steps><li><h3><span class="step__n measure">1</span>Заявка и консультация</h3></li><li><h3><span class="step__n measure">2</span>Подбор решения и расчёт стоимости</h3></li><li><h3><span class="step__n measure">3</span>Доставка и установка</h3></li><li><h3><span class="step__n measure">4</span>Техническая поддержка</h3></li></ol>
+    <div class="solve__how">
+      <h2 id="how-h" class="h-sm">Как мы работаем</h2>
+      <ol class="solve__steps" data-steps><li style="--i:0"><span class="solve__n measure" aria-hidden="true">1</span><div><h3>Заявка и консультация</h3><p>Оставьте заявку или позвоните: уточним задачу и условия работы.</p></div></li><li style="--i:1"><span class="solve__n measure" aria-hidden="true">2</span><div><h3>Подбор и расчёт стоимости</h3><p>Подберём модели под ваши параметры и пришлём коммерческое предложение.</p></div></li><li style="--i:2"><span class="solve__n measure" aria-hidden="true">3</span><div><h3>Доставка и установка</h3><p>Привезём оборудование на объект и поможем с подключением.</p></div></li><li style="--i:3"><span class="solve__n measure" aria-hidden="true">4</span><div><h3>Техническая поддержка</h3><p>Сервис, запчасти и консультации после запуска.</p></div></li></ol>
+    </div>
   </div>
 </section>
 

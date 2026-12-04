@@ -255,8 +255,11 @@ def index():
     inds = [("Промышленность", "ind-refinery.webp"), ("Строительство", "ind-construction.webp"), ("Сельское хозяйство", "cat-tractor.webp"), ("Производство", "ind-production.webp")]
     ind_html = "".join(f'<li class="reveal" style="--i:{i}">{img_or_ph(img, t, "plate")}<span>{t}</span></li>' for i, (t, img) in enumerate(inds))
     spheres = "".join(f"<option>{t}</option>" for t in ("Промышленность", "Строительство", "Сельское хозяйство", "Пищевое производство", "Мебельное производство", "Склад и логистика", "Водоснабжение"))
-    steps = ["Заявка и консультация", "Подбор решения и расчёт стоимости", "Доставка и установка", "Техническая поддержка"]
-    steps_html = "".join(f'<li><h3><span class="step__n measure">{i + 1}</span>{t}</h3></li>' for i, t in enumerate(steps))
+    steps = [("Заявка и консультация", "Оставьте заявку или позвоните: уточним задачу и условия работы."),
+             ("Подбор и расчёт стоимости", "Подберём модели под ваши параметры и пришлём коммерческое предложение."),
+             ("Доставка и установка", "Привезём оборудование на объект и поможем с подключением."),
+             ("Техническая поддержка", "Сервис, запчасти и консультации после запуска.")]
+    steps_html = "".join(f'<li style="--i:{i}"><span class="solve__n measure" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
     labels = "".join(f'<button class="xv__spot" type="button" data-part="{k}" data-title="{e(t)}" data-desc="{e(d)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><span>{t}</span></button>' for k, t, d, x, y in PARTS3D)
     first = PARTS3D[0]
     slides = "".join(f'<div class="hero3__slide{" is-on" if i == 0 else ""}"><img src="assets/img/{img}" width="1280" height="720" alt=""{' fetchpriority="high"' if i == 0 else ' loading="lazy"'}>{f'<video muted playsinline preload="none" data-src="assets/video/{vid}"></video>' if vid else ""}</div>' for i, (_, img, vid) in enumerate(HERO))
@@ -346,20 +349,19 @@ def index():
 </section>
 
 <section class="section--s" id="pick" aria-labelledby="pick-h">
-  <div class="container">
-    <form class="pick2" data-pick>
+  <div class="container solve">
+    <form class="solve__pick" data-pick>
       <h2 id="pick-h" class="h-sm">Подберите решение</h2>
+      <p class="solve__sub">Выберите тип оборудования и сферу, и мы покажем подходящие модели в каталоге.</p>
       <div class="field"><label for="p-type">Тип оборудования</label><select id="p-type" name="cat" required><option value="">Выберите тип</option>{"".join(f'<optgroup label="{g}">' + "".join(f'<option value="{k}">{n}</option>' for k, n, *_ in cs) + "</optgroup>" for _, g, cs in GROUPS)}</select></div>
       <div class="field"><label for="p-area">Сфера применения</label><select id="p-area" name="area"><option value="">Выберите сферу</option>{spheres}</select></div>
-      <button class="btn btn--primary" type="submit">Подобрать</button>
+      <button class="btn btn--primary" type="submit">Показать модели {icon("arrow-right")}</button>
+      <p class="solve__alt">Не знаете, что нужно? <a class="link" href="#lead" data-title="Подбор оборудования">Опишите задачу</a></p>
     </form>
-  </div>
-</section>
-
-<section class="section--s" aria-labelledby="how-h">
-  <div class="container how2">
-    <h2 id="how-h" class="h-sm">Как мы работаем</h2>
-    <ol class="steps2" data-steps>{steps_html}</ol>
+    <div class="solve__how">
+      <h2 id="how-h" class="h-sm">Как мы работаем</h2>
+      <ol class="solve__steps" data-steps>{steps_html}</ol>
+    </div>
   </div>
 </section>
 
