@@ -87,6 +87,17 @@ def cat_options():
     return "".join(f'<optgroup label="{g}">' + "".join(f"<option>{n}</option>" for k, n, *_ in cs) + "</optgroup>" for _, g, cs in GROUPS)
 
 
+# shortcut: brands after SHIMGE are industry examples for the prototype only, not confirmed by the client; replace with the client's list before launch
+BRANDS = ["SHIMGE", "Atlas Copco", "Kaeser", "Ingersoll Rand", "Grundfos", "Wilo", "Pedrollo", "Ebara", "Hyundai"]
+
+
+def brand_items(dup=False):
+    """One pass of the brand strip; the duplicate pass makes the loop seamless and is hidden from screen readers."""
+    h = ' aria-hidden="true"' if dup else ""
+    logo = f'<li{h}><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="{"" if dup else "SAAB Air Compressor"}"></li>'
+    return logo + "".join(f'<li{h}><span class="brand-name">{b}</span></li>' for b in BRANDS)
+
+
 def lead_section(title="Получите коммерческое предложение", note="Ответим в рабочее время и пришлём предложение с ценами и сроками."):
     return f"""
 <section class="dark lead2" id="lead" aria-labelledby="lead-h">
@@ -380,7 +391,7 @@ def index():
 <section class="section--s" aria-labelledby="br-h">
   <div class="container">
     <h2 id="br-h" class="visually-hidden">Бренды</h2>
-    <ul class="brands2"><li><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="SAAB Air Compressor"></li><li><span class="brand-name">SHIMGE</span></li></ul>
+    <div class="marquee"><ul class="marquee__track">{brand_items()}{brand_items(True)}</ul></div>
   </div>
 </section>
 """ + lead_section("Остались вопросы?", "Оставьте заявку, мы свяжемся с вами в ближайшее время.") + foot()
