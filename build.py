@@ -388,7 +388,7 @@ def index():
   </div>
 </section>
 
-<section class="section--s" aria-labelledby="br-h">
+<section class="brands-sec" aria-labelledby="br-h">
   <div class="container">
     <h2 id="br-h" class="visually-hidden">Бренды</h2>
     <div class="marquee"><ul class="marquee__track">{brand_items()}{brand_items(True)}</ul></div>
