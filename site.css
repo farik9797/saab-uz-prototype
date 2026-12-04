@@ -214,7 +214,6 @@
 .solve { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
 .solve__pick { display: grid; gap: var(--space-md); padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: 8px; background: var(--color-paper-2); }
 .solve__sub { font-size: var(--text-sm); color: var(--color-muted); max-width: 40ch; margin-bottom: var(--space-xs); }
-.solve__pick select { background: var(--color-paper-2); }
 .solve__pick .btn { justify-content: center; margin-top: var(--space-xs); }
 .solve__alt { font-size: var(--text-sm); color: var(--color-muted); }
 .solve__how h2 { margin-bottom: var(--space-xl); }
@@ -324,6 +323,7 @@
 .field label { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); margin-bottom: var(--space-xs); }
 .field input, .field select, .field textarea { width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: 6px; background: var(--color-paper-2); color: var(--color-ink); font: inherit; outline: 2px solid transparent; outline-offset: -3px; transition: border-color var(--dur-short) var(--ease-out); }
 .field textarea { min-height: 112px; padding-block: var(--space-sm); resize: vertical; }
+.field select { appearance: none; padding-right: 48px; background-image: var(--select-chevron); background-repeat: no-repeat; background-position: right var(--space-md) center; background-size: 18px; text-overflow: ellipsis; cursor: pointer; }
 .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--color-ink-2); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); }
 .field input[aria-invalid] { border-color: var(--color-error); }
