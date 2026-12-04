@@ -89,23 +89,24 @@ def cat_options():
 
 def lead_section(title="Получите коммерческое предложение", note="Ответим в рабочее время и пришлём предложение с ценами и сроками."):
     return f"""
-<section class="dark band" id="lead" aria-labelledby="lead-h">
-  <div class="container close">
-    <div>
+<section class="dark lead2" id="lead" aria-labelledby="lead-h">
+  <img class="lead2__bg" src="assets/img/ind-refinery.webp" width="1000" height="563" alt="" loading="lazy">
+  <div class="container lead2__in">
+    <div class="lead2__text">
       <h2 id="lead-h">{title}</h2>
-      <p class="lead muted-lead">{note}</p>
+      <p>{note}</p>
       <p class="form__spec" data-spec-summary hidden></p>
     </div>
-    <form class="form" data-endpoint="" novalidate>
-      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-org">Название компании</label><input id="f-org" name="company" autocomplete="organization"></div>
-      <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required></div>
-      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
-      <div class="field wide"><label for="f-cat">Интересующая категория</label><select id="f-cat" name="category"><option value="">Выберите категорию</option>{cat_options()}</select></div>
-      <div class="field wide"><label for="f-msg">Комментарий</label><textarea id="f-msg" name="message" placeholder="Модель, количество или задача: объект, параметры, сроки"></textarea></div>
-      <div class="field wide"><label for="f-file">Техническое задание или спецификация</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
+    <form class="form lead2__form" data-endpoint="" novalidate>
+      <div class="field"><label class="visually-hidden" for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" placeholder="Имя" required></div>
+      <div class="field"><label class="visually-hidden" for="f-org">Компания</label><input id="f-org" name="company" autocomplete="organization" placeholder="Компания"></div>
+      <div class="field"><label class="visually-hidden" for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Телефон" required></div>
+      <div class="field"><label class="visually-hidden" for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Email"></div>
+      <div class="field wide"><label class="visually-hidden" for="f-cat">Категория оборудования</label><select id="f-cat" name="category"><option value="">Категория оборудования</option>{cat_options()}</select></div>
+      <div class="field wide"><label class="visually-hidden" for="f-msg">Комментарий</label><textarea id="f-msg" name="message" placeholder="Комментарий"></textarea></div>
+      <div class="field wide lead2__file"><label for="f-file">Прикрепить ТЗ или спецификацию</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
       <label class="check wide"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
-      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку</button><p class="form__help" aria-live="polite"></p></div>
+      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку {icon("arrow-right")}</button><p class="form__help" aria-live="polite"></p></div>
     </form>
   </div>
 </section>
@@ -366,13 +367,13 @@ def index():
 </section>
 
 <section class="dark srv2" aria-labelledby="srv-h">
-  <div class="container srv2__grid">
-    <div>
+  <img class="srv2__bg" src="assets/img/service-engineer.webp" width="1000" height="559" alt="" loading="lazy">
+  <div class="container">
+    <div class="srv2__text">
       <h2 id="srv-h" class="h-sm">Сервис и поддержка</h2>
-      <p>Полный комплекс сервисных услуг для бесперебойной работы вашего оборудования: консультации, подбор, гарантийное обслуживание, ТО и ревизия винтовых блоков.</p>
-      <a class="btn btn--primary btn--sm" href="service.html">Узнать больше {icon("arrow-right")}</a>
+      <p>Полный комплекс сервисных услуг для бесперебойной работы вашего оборудования.</p>
+      <a class="btn btn--primary" href="service.html">Узнать больше {icon("arrow-right")}</a>
     </div>
-    <figure class="plate srv2__img"><img src="assets/img/old-photo_2023-09-27_12-52-44.webp" alt="Фильтры и расходники для обслуживания компрессоров" loading="lazy"></figure>
   </div>
 </section>
 

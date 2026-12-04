@@ -303,23 +303,39 @@
   <div class="container rows-wrap"><div><h2 id="faq-h">Частые вопросы</h2></div><div><details class="faq"><summary>Чем винтовой компрессор лучше поршневого?</summary><p>Винтовой рассчитан на непрерывную работу и большой расход воздуха, работает тише и равномернее. Поршневой дешевле и подходит для периодической нагрузки.</p></details><details class="faq"><summary>Как выбрать производительность?</summary><p>Сложите расход всех потребителей сжатого воздуха и добавьте запас на утечки и рост. Точный расчёт сделает специалист по списку оборудования.</p></details><details class="faq"><summary>Нужен ли осушитель и ресивер?</summary><p>Для покраски, пищевого производства и точной пневматики нужен сухой чистый воздух: осушитель и магистральные фильтры. Ресивер сглаживает пульсации и снижает число пусков.</p></details><details class="faq"><summary>Как часто нужно ТО?</summary><p>Периодичность зависит от наработки в моточасах и условий работы. График ТО и ревизию винтового блока проводит сервисная служба.</p></details></div></div>
 </section>
 
-<section class="dark band" id="lead" aria-labelledby="lead-h">
-  <div class="container close">
-    <div>
+<section class="dark lead2" id="lead" aria-labelledby="lead-h">
+  <img class="lead2__bg" src="assets/img/ind-refinery.webp" width="1000" height="563" alt="" loading="lazy">
+  <div class="container lead2__in">
+    <div class="lead2__text">
       <h2 id="lead-h">Консультация по подбору компрессора</h2>
-      <p class="lead muted-lead">Ответим в рабочее время и пришлём предложение с ценами и сроками.</p>
+      <p>Ответим в рабочее время и пришлём предложение с ценами и сроками.</p>
       <p class="form__spec" data-spec-summary hidden></p>
     </div>
-    <form class="form" data-endpoint="" novalidate>
-      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-org">Название компании</label><input id="f-org" name="company" autocomplete="organization"></div>
-      <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required></div>
-      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
-      <div class="field wide"><label for="f-cat">Интересующая категория</label><select id="f-cat" name="category"><option value="">Выберите категорию</option><optgroup label="Компрессорное оборудование"><option>Винтовые компрессоры</option><option>Поршневые компрессоры</option><option>Осушители</option><option>Магистральные фильтры</option><option>Ресиверы</option></optgroup><optgroup label="Насосное оборудование"><option>Центробежные насосы</option><option>Скважинные насосы</option><option>Погружные насосы</option><option>Вертикальные насосы</option></optgroup><optgroup label="Электроснабжение"><option>Генераторы</option><option>Стабилизаторы</option></optgroup><optgroup label="Складская техника"><option>Штабелеры</option><option>Рохли</option></optgroup><optgroup label="Садовая и строительная техника"><option>Дизельные тракторы</option><option>Газонокосилки</option><option>Мотопомпы</option></optgroup></select></div>
-      <div class="field wide"><label for="f-msg">Комментарий</label><textarea id="f-msg" name="message" placeholder="Модель, количество или задача: объект, параметры, сроки"></textarea></div>
-      <div class="field wide"><label for="f-file">Техническое задание или спецификация</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
+    <form class="form lead2__form" data-endpoint="" novalidate>
+      <div class="field"><label class="visually-hidden" for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" placeholder="Имя" required></div>
+      <div class="field"><label class="visually-hidden" for="f-org">Компания</label><input id="f-org" name="company" autocomplete="organization" placeholder="Компания"></div>
+      <div class="field"><label class="visually-hidden" for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Телефон" required></div>
+      <div class="field"><label class="visually-hidden" for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Email"></div>
+      <div class="field wide"><label class="visually-hidden" for="f-cat">Категория оборудования</label><select id="f-cat" name="category"><option value="">Категория оборудования</option><optgroup label="Компрессорное оборудование"><option>Винтовые компрессоры</option><option>Поршневые компрессоры</option><option>Осушители</option><option>Магистральные фильтры</option><option>Ресиверы</option></optgroup><optgroup label="Насосное оборудование"><option>Центробежные насосы</option><option>Скважинные насосы</option><option>Погружные насосы</option><option>Вертикальные насосы</option></optgroup><optgroup label="Электроснабжение"><option>Генераторы</option><option>Стабилизаторы</option></optgroup><optgroup label="Складская техника"><option>Штабелеры</option><option>Рохли</option></optgroup><optgroup label="Садовая и строительная техника"><option>Дизельные тракторы</option><option>Газонокосилки</option><option>Мотопомпы</option></optgroup></select></div>
+      <div class="field wide"><label class="visually-hidden" for="f-msg">Комментарий</label><textarea id="f-msg" name="message" placeholder="Комментарий"></textarea></div>
+      <div class="field wide lead2__file"><label for="f-file">Прикрепить ТЗ или спецификацию</label><input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.png"></div>
       <label class="check wide"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
-      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку</button><p class="form__help" aria-live="polite"></p></div>
+      <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку <svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</button><p class="form__help" aria-live="polite"></p></div>
     </form>
   </div>
 </section>
