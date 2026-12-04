@@ -166,10 +166,29 @@ def foot():
   <div class="container specbar__in">
     <p>В заявке <span class="measure" data-spec-count>0</span> <span data-spec-word>позиций</span></p>
     <button class="btn btn--sm" type="button" data-spec-clear>Очистить</button>
-    <a class="btn btn--primary btn--sm" href="#lead">Получить предложение</a>
+    <a class="btn btn--primary btn--sm" href="#lead" data-title="Запросить коммерческое предложение">Получить предложение</a>
   </div>
 </div>
 <dialog class="zoom" data-zoom><form method="dialog"><button class="btn btn--sm" type="submit">Закрыть</button></form></dialog>
+<dialog class="modal" data-modal aria-labelledby="m-h"><div class="modal__in">
+  <div class="modal__head">
+    <h2 id="m-h" data-modal-title>Заявка</h2>
+    <button class="modal__x" type="button" data-modal-close aria-label="Закрыть">{icon("x")}</button>
+  </div>
+  <p class="modal__sub">Ответим в рабочее время: перезвоним или пришлём предложение с ценами и сроками.</p>
+  <p class="form__spec" data-modal-model hidden></p>
+  <p class="form__spec" data-spec-summary hidden></p>
+  <form class="form" data-endpoint="" novalidate>
+    <input type="hidden" name="topic" data-modal-topic>
+    <input type="hidden" name="model" data-modal-model-input>
+    <div class="field"><label for="m-name">Имя</label><input id="m-name" name="name" autocomplete="name" required autofocus></div>
+    <div class="field"><label for="m-tel">Телефон</label><input id="m-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required></div>
+    <div class="field wide"><label for="m-org">Компания</label><input id="m-org" name="company" autocomplete="organization"></div>
+    <div class="field wide"><label for="m-msg">Комментарий</label><textarea id="m-msg" name="message" placeholder="Модель, количество или задача"></textarea></div>
+    <label class="check wide"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
+    <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку</button><p class="form__help" aria-live="polite"></p></div>
+  </form>
+</div></dialog>
 <script>window.SAAB_MODELS = {json.dumps({p['id']: p['short'] for p in PRODUCTS}, ensure_ascii=False)};</script>
 <script src="app.js"></script>
 </body>
@@ -395,7 +414,7 @@ def catalog():
     <h2 class="visually-hidden">Товары</h2>
     <ul class="cards" data-cards data-page="12">{''.join(card(p) for p in PRODUCTS)}</ul>
     <p class="more"><button class="btn" type="button" data-more>Показать ещё</button></p>
-    <p class="empty" data-empty hidden>Ничего не найдено. Ослабьте фильтр или <a class="link" href="#lead">отправьте задачу специалисту</a>.</p>
+    <p class="empty" data-empty hidden>Ничего не найдено. Ослабьте фильтр или <a class="link" href="#lead" data-title="Подбор оборудования">отправьте задачу специалисту</a>.</p>
   </div>
 </div>
 """ + lead_section("Не нашли нужное? Подберём") + foot()
@@ -439,7 +458,7 @@ def category():
     <h2 class="visually-hidden">Модели</h2>
     <ul class="cards" data-cards data-page="9">{''.join(card(p) for p in items)}</ul>
     <p class="more"><button class="btn" type="button" data-more>Показать ещё</button></p>
-    <p class="empty" data-empty hidden>Нет моделей с такими параметрами. <a class="link" href="#lead">Подберём под задачу</a>.</p>
+    <p class="empty" data-empty hidden>Нет моделей с такими параметрами. <a class="link" href="#lead" data-title="Подбор оборудования">Подберём под задачу</a>.</p>
   </div>
 </div>
 <section class="section" aria-labelledby="pros-h">
@@ -491,7 +510,7 @@ def product():
       <dl class="kv kv--big">{kv}</dl>
       <p class="price price--big">Цена по запросу</p>
       <p class="note">Наличие: {TBD}</p>
-      <div class="actions"><a class="btn btn--primary" href="#lead">Запросить предложение</a><button class="btn" type="button" data-add="{p['id']}">Добавить в заявку</button></div>
+      <div class="actions"><a class="btn btn--primary" href="#lead" data-title="Запросить коммерческое предложение" data-model="{e(p['name'])}">Запросить предложение</a><button class="btn" type="button" data-add="{p['id']}">Добавить в заявку</button></div>
     </div>
   </div>
 </div>

@@ -153,6 +153,28 @@
     im.src = b.dataset.zoomSrc; im.alt = $('img', b).alt; dlg.showModal();
   }));
 
+  // lead popup: every "#lead" link opens it; without <dialog> support the link still scrolls to the page form
+  const modal = $('[data-modal]');
+  if (modal?.showModal) {
+    const model = $('[data-modal-model]', modal), modelIn = $('[data-modal-model-input]', modal);
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[href="#lead"]');
+      if (!a) return;
+      ev.preventDefault();
+      const title = a.dataset.title || a.textContent.trim();
+      $('[data-modal-title]', modal).textContent = title;
+      $('[data-modal-topic]', modal).value = title;
+      model.hidden = !a.dataset.model;
+      model.textContent = a.dataset.model ? `Модель: ${a.dataset.model}` : '';
+      modelIn.value = a.dataset.model || '';
+      $('.form__help', modal).textContent = '';
+      renderSpec();
+      modal.showModal();
+    });
+    $('[data-modal-close]', modal).addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.close(); }); // click on the backdrop
+  }
+
   // forms that post nowhere yet
   $$('form[data-endpoint]').forEach((form) => {
     const help = $('.form__help', form);

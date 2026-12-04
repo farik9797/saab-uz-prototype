@@ -443,3 +443,16 @@
   .btn, .nav__in, .nav__logo img, .mega, .tile a, .tile__img img, .card .plate img, .steps::after, .specbar, .steps2::after { transition: none; }
 }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.modal { width: min(100% - 2rem, 34rem); max-height: 92dvh; padding: 0; border: 0; border-radius: 12px; background: var(--color-paper-2); color: var(--color-ink); box-shadow: 0 24px 64px rgb(0 0 0 / 0.25); overflow: auto; }
+.modal::backdrop { background: rgb(12 36 48 / 0.6); }
+.modal__in { padding: var(--space-xl); }
+.modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); }
+.modal__head h2 { font-size: var(--text-xl); }
+.modal__x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) 0 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.modal__x:hover { background: var(--color-paper-3); }
+.modal__x:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.modal__sub { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.modal .form__spec { margin-top: var(--space-md); }
+.modal .form { margin-top: var(--space-lg); }
+html:has(.modal[open]) { overflow: hidden; }
+@media (max-width: 40rem) { .modal__in { padding: var(--space-lg); } .modal .form { grid-template-columns: minmax(0, 1fr); } }

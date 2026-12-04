@@ -73,7 +73,7 @@
       <dl class="kv kv--big"><div><dt>Мощность</dt><dd>22 кВт</dd></div><div><dt>Производительность</dt><dd>3000 л/мин</dd></div><div><dt>Давление</dt><dd>10 бар</dd></div></dl>
       <p class="price price--big">Цена по запросу</p>
       <p class="note">Наличие: по запросу</p>
-      <div class="actions"><a class="btn btn--primary" href="#lead">Запросить предложение</a><button class="btn" type="button" data-add="screw-4">Добавить в заявку</button></div>
+      <div class="actions"><a class="btn btn--primary" href="#lead" data-title="Запросить коммерческое предложение" data-model="Винтовой компрессор SAAB DFB 30A">Запросить предложение</a><button class="btn" type="button" data-add="screw-4">Добавить в заявку</button></div>
     </div>
   </div>
 </div>
@@ -186,10 +186,44 @@
   <div class="container specbar__in">
     <p>В заявке <span class="measure" data-spec-count>0</span> <span data-spec-word>позиций</span></p>
     <button class="btn btn--sm" type="button" data-spec-clear>Очистить</button>
-    <a class="btn btn--primary btn--sm" href="#lead">Получить предложение</a>
+    <a class="btn btn--primary btn--sm" href="#lead" data-title="Запросить коммерческое предложение">Получить предложение</a>
   </div>
 </div>
 <dialog class="zoom" data-zoom><form method="dialog"><button class="btn btn--sm" type="submit">Закрыть</button></form></dialog>
+<dialog class="modal" data-modal aria-labelledby="m-h"><div class="modal__in">
+  <div class="modal__head">
+    <h2 id="m-h" data-modal-title>Заявка</h2>
+    <button class="modal__x" type="button" data-modal-close aria-label="Закрыть"><svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+  </div>
+  <p class="modal__sub">Ответим в рабочее время: перезвоним или пришлём предложение с ценами и сроками.</p>
+  <p class="form__spec" data-modal-model hidden></p>
+  <p class="form__spec" data-spec-summary hidden></p>
+  <form class="form" data-endpoint="" novalidate>
+    <input type="hidden" name="topic" data-modal-topic>
+    <input type="hidden" name="model" data-modal-model-input>
+    <div class="field"><label for="m-name">Имя</label><input id="m-name" name="name" autocomplete="name" required autofocus></div>
+    <div class="field"><label for="m-tel">Телефон</label><input id="m-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required></div>
+    <div class="field wide"><label for="m-org">Компания</label><input id="m-org" name="company" autocomplete="organization"></div>
+    <div class="field wide"><label for="m-msg">Комментарий</label><textarea id="m-msg" name="message" placeholder="Модель, количество или задача"></textarea></div>
+    <label class="check wide"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
+    <div class="form__foot"><button class="btn btn--primary" type="submit">Отправить заявку</button><p class="form__help" aria-live="polite"></p></div>
+  </form>
+</div></dialog>
 <script>window.SAAB_MODELS = {"screw-0": "DFB 10A", "screw-1": "DFB 15A", "screw-2": "DFB 20A", "screw-3": "DFB 25A", "screw-4": "DFB 30A", "screw-5": "DFB 40A", "screw-6": "DFB 50A", "screw-7": "DFB 60A", "screw-8": "DFB 75A", "screw-9": "DFB 100A", "screw-10": "OPV 10A", "screw-11": "OPV 15A", "screw-12": "OPV 20A", "screw-13": "OPV 25A", "screw-14": "OPV 30A", "screw-15": "OPV 40A", "screw-16": "OPV 50A", "screw-17": "OPV 60A", "screw-18": "OPV 75A", "screw-19": "OPV 100A", "screw-20": "DAV 11", "screw-21": "DAV 15", "screw-22": "DAV 22", "piston-0": "SGBM 20, 20 л", "piston-1": "SGBM 24, 24 л", "piston-2": "SGBM 40, 40 л", "piston-3": "SGBM 50, 50 л", "piston-4": "SG 2051, 100 л", "piston-5": "SGJ 2051, 100 л", "piston-6": "SG 2055, 100 л", "piston-7": "SG 2065, 100 л", "piston-8": "SGJ 1070-T, 100 л", "piston-9": "SG 2070B, 100 л", "piston-10": "SG 2070D, 200 л", "piston-11": "SGJ 2070, 100 л", "piston-12": "SG 3065, 150 л", "piston-13": "SG 3065, 200 л", "piston-14": "SG 1090T, 150 л", "piston-15": "SG 2090, 150 л", "piston-16": "SG 2090, 200 л", "piston-17": "SG 3080, 200 л", "piston-18": "SG 3090, 250 л", "piston-19": "SG 2090T, 250 л", "piston-20": "SGJ 2090T, 250 л", "piston-21": "SG 3095, 300 л", "piston-22": "SG 3105, 500 л", "piston-23": "SGJ 2100-T, 300 л", "piston-24": "SG 3120, 500 л", "piston-25": "SGW 550-9L, 9 л", "piston-26": "SGW 750-24, 24 л", "piston-27": "SGW 550*2-50L, 50 л", "piston-28": "SGW 1500-50L, 50 л", "piston-29": "SGW 750*2-70L, 70 л", "piston-30": "SGW 750*3-100L, 100 л", "piston-31": "SGW 1100*3-120L, 120 л", "piston-32": "SGW 1500*3-150L, 150 л", "piston-33": "KCW 1600-24L, 24 л", "piston-34": "KCW 1500M-50L, 50 л", "dryer-0": "SG 10NF", "dryer-1": "SG 20NF", "dryer-2": "SG 30NF", "dryer-3": "SG 60NF", "dryer-4": "SG 80NF", "dryer-5": "SG 100NF", "dryer-6": "SG 120NF", "dryer-7": "SG 150NF", "receiver-300": "300 л", "receiver-500": "500 л", "receiver-600": "600 л", "receiver-1000": "1000 л", "receiver-1500": "1500 л", "blt16": "BLT 16-8", "blt32": "BLT 32-5", "blt4": "BLT 4-12", "4sgm": "4SGm 4/18", "200qj": "200QJ 25-70", "qdx": "QDX 1.5-32-0.75", "wq50": "50WQ15-15-4", "wqd": "WQD 10-10 CUT"};</script>
 <script src="app.js"></script>
 </body>
