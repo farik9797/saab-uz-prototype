@@ -251,8 +251,8 @@ def mini_card(p):
 # (key, title, desc, x%, y%) — точки на последнем кадре видео разборки
 # hero slides: (label, poster, video)
 HERO = [
-    ("Компрессорное оборудование", "hero-1.webp", "hero-1.mp4"),
     ("Насосное оборудование", "hero-2.webp", "hero-2.mp4"),
+    ("Компрессорное оборудование", "hero-1.webp", "hero-1.mp4"),
     ("Генераторы и стабилизаторы", "hero-3.webp", "hero-3.mp4"),
 ]
 
