@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-03T17:18:12.711Z",
+        "reason": "Claude measured live about.html: h1 49px, h2 28px (1.73x), h3 22px (1.30x), body 16px (1.36x); steps exceed 1.25x"
+      }
+    ]
+  }
+}
