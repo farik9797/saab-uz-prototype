@@ -94,7 +94,7 @@ BRANDS = ["SHIMGE", "Atlas Copco", "Kaeser", "Ingersoll Rand", "Grundfos", "Wilo
 def brand_items(dup=False):
     """One pass of the brand strip; the duplicate pass makes the loop seamless and is hidden from screen readers."""
     h = ' aria-hidden="true"' if dup else ""
-    logo = f'<li{h}><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="{"" if dup else "SAAB Air Compressor"}"></li>'
+    logo = f'<li{h}><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="{"" if dup else "SAAB"}"></li>'
     return logo + "".join(f'<li{h}><span class="brand-name">{b}</span></li>' for b in BRANDS)
 
 
