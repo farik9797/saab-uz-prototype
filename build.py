@@ -69,7 +69,7 @@ def head(title, desc, current):
 <a class="skip" href="#main">К содержанию</a>
 <header class="nav" data-nav>
   <div class="container nav__in">
-    <a class="nav__logo" href="index.html"><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="SAAB, на главную"></a>
+    <a class="nav__logo" href="index.html"><img src="assets/img/saab-logo-dark.png" width="692" height="178" alt="SAAB, на главную"></a>
     <nav aria-label="Основное меню"><ul class="nav__links" id="menu">{''.join(links)}</ul></nav>
     <div class="nav__end">
       <a class="nav__tel" href="tel:{PH1H}">{icon("phone")}<span>{PH1}</span></a>
@@ -94,7 +94,7 @@ BRANDS = ["SHIMGE", "Atlas Copco", "Kaeser", "Ingersoll Rand", "Grundfos", "Wilo
 def brand_items(dup=False):
     """One pass of the brand strip; the duplicate pass makes the loop seamless and is hidden from screen readers."""
     h = ' aria-hidden="true"' if dup else ""
-    logo = f'<li{h}><img src="assets/img/saab-logo-dark.png" width="692" height="190" alt="{"" if dup else "SAAB"}"></li>'
+    logo = f'<li{h}><img src="assets/img/saab-logo-dark.png" width="692" height="178" alt="{"" if dup else "SAAB"}"></li>'
     return logo + "".join(f'<li{h}><span class="brand-name">{b}</span></li>' for b in BRANDS)
 
 
@@ -158,7 +158,7 @@ def foot():
   <div class="container">
     <div class="footer__grid">
       <div>
-        <img src="assets/img/saab-logo.png" width="692" height="190" alt="SAAB">
+        <img src="assets/img/saab-logo.png" width="692" height="178" alt="SAAB">
         <p>Импорт и продажа насосного, компрессорного и промышленного оборудования, складской, строительной и садовой техники.</p>
         <p><a class="link" href="tel:{PH1H}">{PH1}</a><br>{CONTACT['address']}<br>{CONTACT['hours']}</p>
         <div class="socials socials--plain">
