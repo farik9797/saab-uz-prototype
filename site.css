@@ -123,6 +123,9 @@
 .hero3__label { font-size: var(--text-sm); color: var(--color-ink-2); }
 .hero3::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--color-paper) 0%, var(--color-scrim) 45%, transparent 85%); }
 .hero3__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero3__kicker { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); font-size: var(--text-md); font-weight: 500; color: var(--color-ink-2); }
+.hero3__kicker::before { content: ""; width: 28px; height: 2px; background: var(--color-accent-2); }
+.hero3__kicker b { font-weight: 800; color: var(--color-ink); }
 .hero3 h1 { font-size: clamp(2.25rem, 3.2vw, 3.25rem); font-weight: 800; line-height: 1.05; text-transform: uppercase; letter-spacing: 0; max-width: 16ch; overflow-wrap: normal; }
 .hero3 h1 span { display: block; color: var(--color-accent-2); }
 .hero3 .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 46ch; }

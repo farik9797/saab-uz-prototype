@@ -132,7 +132,7 @@ def contacts_section():
     <div>
       <h2 id="ct-h">Контакты</h2>
       <ul class="facts">
-        <li><small>Адрес склада и офиса</small><span>{CONTACT['address']}</span></li>
+        <li><small>Адрес склада и офиса</small><span>{CONTACT['address']}<br><a class="link" href="{CONTACT['map_link']}" target="_blank" rel="noopener">Открыть в Google Maps</a></span></li>
         <li><small>Телефоны</small><span>{phones}</span></li>
         <li><small>График работы</small><span>{CONTACT['hours']}</span></li>
       </ul>
@@ -288,6 +288,7 @@ def index():
 <section class="dark hero3" aria-labelledby="hero-h">
   <div class="container hero3__grid">
     <div>
+      <p class="hero3__kicker"><span><b>SAAB</b> · С нами работать легко!</span></p>
       <h1 id="hero-h">Надёжное оборудование <span>для вашего бизнеса</span></h1>
       <p class="lead">Насосное, компрессорное и промышленное оборудование для предприятий, производства, строительства и сельского хозяйства.</p>
       <div class="actions"><a class="btn btn--primary" href="catalog.html">Перейти в каталог {icon("arrow-right")}</a><a class="btn btn--ghost" href="#lead">Получить консультацию</a></div>

@@ -4,13 +4,14 @@
 """
 
 CONTACT = dict(
-    phones=[("+998 97 425 55 45", "+998974255545"), ("+998 95 146 54 24", "+998951465424")],
+    phones=[("+998 94 356 55 52", "+998943565552"), ("+998 97 122 88 44", "+998971228844"), ("+998 95 701 57 77", "+998957015777")],
     whatsapp="https://wa.me/998974255545",
     telegram=("@SAAB_COMPRESSOR", "https://t.me/SAAB_COMPRESSOR"),
     instagram=("saab_kompressor", "https://www.instagram.com/saab_kompressor/"),
     address="Ташкент, Карасарайская улица, 322Д",
     hours="С понедельника по пятницу, с 9:00 до 17:00",
-    map="https://maps.google.com/maps?q=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D0%9A%D0%B0%D1%80%D0%B0%D1%81%D0%B0%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20322%D0%94&output=embed",
+    map="https://maps.google.com/maps?q=41.360500,69.242022&z=16&output=embed",
+    map_link="https://maps.app.goo.gl/GvphGRuWALTq8Wob6",
 )
 
 # 16 категорий клиента в 5 направлениях. img: концепт-изображения из SAAB_assets_for_layout, до замены на фото клиента.
