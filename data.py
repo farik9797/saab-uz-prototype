@@ -7,7 +7,7 @@ CONTACT = dict(
     phones=[("+998 94 356 55 52", "+998943565552"), ("+998 97 122 88 44", "+998971228844"), ("+998 95 701 57 77", "+998957015777")],
     whatsapp="https://wa.me/998943565552",
     telegram=("@SAAB_COMPRESSOR", "https://t.me/SAAB_COMPRESSOR"),
-    instagram=("saab_kompressor", "https://www.instagram.com/saab_kompressor/"),
+    instagram=("saab_uzbekistan", "https://www.instagram.com/saab_uzbekistan/"),
     address="Ташкент, Карасарайская улица, 322Д",
     hours="С понедельника по пятницу, с 9:00 до 17:00",
     map="https://maps.google.com/maps?q=41.360500,69.242022&z=16&output=embed",
