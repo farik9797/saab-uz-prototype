@@ -127,7 +127,7 @@ def lead_section(title="Получите коммерческое предлож
 def contacts_section():
     phones = "".join(f'<a class="link" href="tel:{h}">{p}</a><br>' for p, h in CONTACT["phones"])
     return f"""
-<section class="section" id="contacts" aria-labelledby="ct-h">
+<section class="section contacts-sec" id="contacts" aria-labelledby="ct-h">
   <div class="container contacts">
     <div>
       <h2 id="ct-h">Контакты</h2>
