@@ -401,7 +401,6 @@
 .footer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
 .footer__list a { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; }
 .footer__list a:hover { color: var(--color-accent-2); }
-.footer .footer__legal { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
 @media (max-width: 60rem) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); } .footer__grid > div:first-child { grid-column: 1 / -1; } }
 
 /* ---------- sticky request bar ---------- */

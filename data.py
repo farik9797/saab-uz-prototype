@@ -8,7 +8,7 @@ CONTACT = dict(
     whatsapp="https://wa.me/998943565552",
     telegram=("+998 94 356 55 52", "https://t.me/+998943565552"),
     instagram=("saab_uzbekistan", "https://www.instagram.com/saab_uzbekistan/"),
-    address="Ташкент, Карасарайская улица, 322Д",
+    address="Ташкент, Карасарайская улица, 315Б",
     hours="С понедельника по пятницу, с 9:00 до 17:00",
     map="https://maps.google.com/maps?q=41.360500,69.242022&z=16&output=embed",
     map_link="https://maps.app.goo.gl/GvphGRuWALTq8Wob6",

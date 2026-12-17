@@ -171,7 +171,6 @@ def foot():
       <nav aria-label="Каталог, продолжение"><h3 class="footer__h">Ещё категории</h3><ul class="footer__list">{cats2}</ul></nav>
       <nav aria-label="Разделы"><h3 class="footer__h">Разделы</h3><ul class="footer__list">{pages}<li><a href="#">Политика конфиденциальности</a></li></ul></nav>
     </div>
-    <p class="footer__legal">ООО «Аква Стрим», бренд компрессоров <span class="brand-name">SAAB</span>.</p>
   </div>
 </footer>
 <div class="specbar" data-specbar aria-live="polite">
