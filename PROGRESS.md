@@ -77,3 +77,4 @@
 - 15.12: новые телефоны: +998 94 356 55 52, +998 97 122 88 44, +998 95 701 57 77 (старые убраны). WhatsApp → +998 94 356 55 52, Telegram @SAAB_COMPRESSOR — [уточнить].
 - 15.12: карта по координатам 41.360500, 69.242022 (ссылка https://maps.app.goo.gl/GvphGRuWALTq8Wob6), в контактах ссылка «Открыть в Google Maps». Текст адреса «Карасарайская 322Д» оставлен по решению Фарруха (15.12).
 - 17.12: Instagram → @saab_uzbekistan (https://www.instagram.com/saab_uzbekistan/), старый saab_kompressor убран.
+- 17.12: Telegram → номер +998 94 356 55 52 (https://t.me/+998943565552), @SAAB_COMPRESSOR убран.
