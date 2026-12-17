@@ -460,7 +460,10 @@ html:has(.specbar.is-on) .fab { transform: translateY(-64px); }
 .rows h3 { font-size: var(--text-title); }
 .rows p { color: var(--color-ink-2); }
 .faq { border-top: var(--rule-hair) solid var(--color-rule); }
-.faq summary { padding: var(--space-md) 0; font-size: var(--text-lg); font-weight: 500; cursor: pointer; list-style-position: outside; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; font-size: var(--text-lg); font-weight: 500; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 20px; height: 20px; background: var(--select-chevron) center / 20px no-repeat; transition: transform var(--dur-short) var(--ease-out); }
+.faq[open] summary::after { transform: rotate(180deg); }
 .faq summary:hover { color: var(--color-accent-2); }
 .faq summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .faq p { padding-bottom: var(--space-lg); color: var(--color-ink-2); max-width: 60ch; }
