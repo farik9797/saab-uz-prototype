@@ -280,7 +280,7 @@
 .tile__n { margin-top: auto; padding-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
 .tiles--compact .tile__body p { display: none; }
 @media (max-width: 72rem) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 52rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile__body { padding: var(--space-sm) var(--space-md) var(--space-md); } }
+@media (max-width: 40rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile__body { padding: var(--space-sm) var(--space-md) var(--space-md); } }
 
 /* ---------- product cards ---------- */
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
@@ -356,8 +356,9 @@
   .lead2__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .lead2__bg, .lead2::before { width: 100%; height: 14rem; inset: 0 0 auto 0; }
   .lead2::before { background: linear-gradient(0deg, var(--color-paper), color-mix(in oklab, var(--color-paper) 30%, transparent)); }
-  .lead2__form { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 40.01rem) { .lead2 .lead2__form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .lead2__form { grid-template-columns: minmax(0, 1fr); } }
 .close { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 .form .wide { grid-column: 1 / -1; }
